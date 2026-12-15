@@ -17,6 +17,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import ContactDock from "@/components/contact/ContactDock";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
+import CookieConsent from "@/components/consent/CookieConsent";
 import "../globals.css";
 
 // ฟอนต์เนื้อหา (sans) และฟอนต์หัวข้อ (serif แบบ editorial) — ครบทั้งไทย / ละติน / จีน / ญี่ปุ่น / เกาหลี
@@ -69,6 +70,7 @@ export default async function LocaleLayout({
           {children}
           <ContactDock />
           <AnalyticsTracker />
+          <CookieConsent />
         </NextIntlClientProvider>
       </body>
     </html>

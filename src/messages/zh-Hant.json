@@ -209,5 +209,21 @@
     "a4": "主要在曼谷與暖武里拍攝（例如鄭王廟、臥佛寺、帕普佛橋），也接受泰國各地的外拍。拍攝全程會協助擺姿勢並建議光線好看的角度，即使從沒拍過也能拍得很自然。",
     "q5": "想進一步詢問或告知已付訂金，要透過哪個管道？",
     "a5": "可直接在 LINE 官方帳號 @485hgupv 聊天詢問、查詢空檔，或傳送訂金轉帳證明。"
+  },
+  "cookies": {
+    "title": "本網站使用 Cookie",
+    "body": "我們使用必要的 Cookie 讓網站正常運作，並希望在您同意後使用統計 Cookie，以計算訪客人數及了解訪客來源，藉此改善網站。我們不會儲存 IP 位址，也不使用廣告 Cookie。您可隨時在頁面底部的「Cookie 設定」更改選擇。",
+    "acceptAll": "全部接受",
+    "rejectAll": "拒絕",
+    "settings": "Cookie 設定",
+    "save": "儲存設定",
+    "close": "關閉",
+    "necessaryTitle": "必要 Cookie",
+    "necessaryDesc": "用於記住您的語言及 Cookie 設定，無法關閉。",
+    "alwaysOn": "永遠啟用",
+    "analyticsTitle": "統計 Cookie",
+    "analyticsDesc": "以匿名方式統計訪客人數、瀏覽頁面、國家及來源管道（例如 Facebook、LINE）。",
+    "footerLink": "Cookie 設定",
+    "saveError": "儲存失敗，請再試一次。"
   }
 }

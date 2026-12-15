@@ -3,12 +3,14 @@ import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/admin";
 import { bkkToUtc, todayBkk } from "@/lib/time";
 import {
+  ConsentPanel,
   CountriesPanel,
   DailyPanel,
   ListPanel,
   SourcesPanel,
   StatCard,
   type AnalyticsSummary,
+  type ConsentSummary,
 } from "@/components/admin/AnalyticsPanels";
 
 const RANGES = {
@@ -39,19 +41,21 @@ export default async function AnalyticsPage({
   const { from, to } = rangeBounds(RANGES[key].days);
 
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("analytics_summary", {
-    p_from: from,
-    p_to: to,
-  });
+  const [{ data, error }, consentRes] = await Promise.all([
+    supabase.rpc("analytics_summary", { p_from: from, p_to: to }),
+    supabase.rpc("cookie_consent_summary", { p_from: from, p_to: to }),
+  ]);
   if (error) console.error("[analytics]", error.message);
+  if (consentRes.error) console.error("[analytics] consent", consentRes.error.message);
   const s = data as AnalyticsSummary | null;
+  const consent = consentRes.data as ConsentSummary | null;
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-[clamp(1.8rem,4vw,2.4rem)]">สถิติผู้ชม</h1>
-          <p className="mt-1 text-sm text-cream/55">ยอดผู้ชม แหล่งที่มา และประเทศ (เวลาไทย)</p>
+          <p className="mt-1 text-sm text-cream/55">ยอดผู้ชม แหล่งที่มา และประเทศ (เวลาไทย) · นับเฉพาะผู้ชมที่ยินยอมคุกกี้สถิติ</p>
         </div>
         <nav className="flex gap-1 rounded-full border border-cream/10 bg-night-2 p-1" aria-label="ช่วงเวลา">
           {(Object.keys(RANGES) as RangeKey[]).map((k) => (
@@ -85,6 +89,14 @@ export default async function AnalyticsPage({
             <SourcesPanel rows={s.sources} />
             <CountriesPanel rows={s.countries} />
           </div>
+
+          {consent ? (
+            <ConsentPanel c={consent} />
+          ) : (
+            <p className="rounded-2xl border border-dashed border-cream/15 px-5 py-4 text-sm text-cream/50">
+              ยังดูข้อมูลการยินยอมคุกกี้ไม่ได้ — ตรวจว่ารัน migration 0010 แล้ว
+            </p>
+          )}
 
           <div className="grid gap-4 lg:grid-cols-2">
             <ListPanel

@@ -165,3 +165,47 @@ export function DailyPanel({ daily }: { daily: AnalyticsSummary["daily"] }) {
     </section>
   );
 }
+
+export type ConsentSummary = {
+  total: number;
+  accept_all: number;
+  reject_all: number;
+  custom: number;
+  analytics_on: number;
+  events: number;
+};
+
+export function ConsentPanel({ c }: { c: ConsentSummary }) {
+  const pct = c.total > 0 ? Math.round((c.analytics_on / c.total) * 100) : 0;
+  const rows: [string, number][] = [
+    ["ยอมรับทั้งหมด", c.accept_all],
+    ["ปฏิเสธ", c.reject_all],
+    ["ตั้งค่าเอง", c.custom],
+  ];
+  return (
+    <section className={panel}>
+      <h2 className="font-display mb-1 text-[1.2rem]">การยินยอมคุกกี้ (PDPA)</h2>
+      <p className="mb-4 text-xs text-cream/45">นับตามการเลือกล่าสุดของผู้ชมแต่ละคนในช่วงนี้ · สถิติด้านบนนับเฉพาะผู้ที่ยินยอมคุกกี้สถิติ</p>
+      {c.total === 0 ? <Empty text="ยังไม่มีผู้ชมกดเลือกในช่วงนี้" /> : (
+        <div className="grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
+          <div className="text-center sm:pr-6">
+            <p className="font-display text-[2.2rem] leading-none tabular-nums text-gold-soft">{pct}%</p>
+            <p className="mt-1 text-xs text-cream/50">ยินยอมคุกกี้สถิติ</p>
+            <p className="text-xs text-cream/40">({nf.format(c.analytics_on)} / {nf.format(c.total)} คน)</p>
+          </div>
+          <table className="w-full">
+            <tbody className="divide-y divide-cream/10">
+              {rows.map(([label, n]) => (
+                <tr key={label}>
+                  <td className={td}>{label}</td>
+                  <td className={`${td} text-right tabular-nums`}>{nf.format(n)}</td>
+                  <td className={td}><Share value={n} total={c.total} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
