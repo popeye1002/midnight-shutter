@@ -12,8 +12,10 @@ packages, bookings, portfolio_items, blocked_dates และ bucket payment-slip
 | 4 | `migrations/20261210000400_booking_integrity_v2.sql` | ประวัติสถานะ, ลำดับสถานะ, กันจองซ้อนรายช่างภาพ, กันสแปม | เมื่อพร้อมขยาย (ต้องรัน 3 ก่อน) |
 | 5 | `migrations/20261210000500_hardening_optional.sql` | ถอนสิทธิ์ส่วนเกิน, จำกัด path สลิป | ทางเลือก (รันหลังทดสอบ 1-4) |
 | 6 | `migrations/20261210000600_phase5a_i18n_categories_hero_contact.sql` | เฟส 5A: ภาษา ko/ja, หมวดหมู่ 4 หมวด, Hero, ช่องทางติดต่อ (ต้องรัน 3 ก่อน) | เมื่อใช้ฟีเจอร์ 5A |
+| 9 | `migrations/20261215000900_analytics_page_views.sql` | สถิติผู้ชม: ตาราง `page_views`, RPC `track_page_view` (anon), `analytics_summary` (admin) | **ต้องรัน** ก่อนเปิดหน้า สถิติผู้ชม |
 | — | `checks/audit.sql` | ตรวจ RLS / GRANT / FK-index / คิวซ้อน / สลิปกำพร้า (อ่านอย่างเดียว) | รันก่อน-หลังทุกขั้น |
 | — | `checks/tests_phase5a.sql` | ทดสอบเฉพาะฟีเจอร์เฟส 5A (หลังรัน 0006) | รันหลัง 0006 |
+| — | `checks/tests_0009_analytics.sql` | ทดสอบสิทธิ์และผลลัพธ์ของสถิติผู้ชม (rollback ท้ายไฟล์) | รันหลัง 0009 |
 | — | `checks/tests.sql` | ทดสอบพฤติกรรมจริงของ anon / user / admin / service_role (rollback ท้ายไฟล์) | รันหลังทุกขั้น |
 
 รันใน Supabase Dashboard > SQL Editor ทีละไฟล์ตามลำดับ (วางทั้งไฟล์แล้ว Run)

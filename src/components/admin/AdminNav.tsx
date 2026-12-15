@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin/dashboard/portfolio", label: "ผลงาน" },
   { href: "/admin/dashboard/blocked-dates", label: "วันหยุด" },
   { href: "/admin/dashboard/contacts", label: "ช่องทางติดต่อ" },
+  { href: "/admin/dashboard/analytics", label: "สถิติผู้ชม" },
 ];
 
 // เมนูแอดมิน: เลื่อนแนวนอนบนมือถือ ไฮไลต์หน้าที่เปิดอยู่

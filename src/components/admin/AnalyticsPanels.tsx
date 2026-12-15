@@ -1,0 +1,167 @@
+// ส่วนแสดงผลหน้า /admin/dashboard/analytics (Server Components — ไม่มี JS ฝั่ง client)
+// ธีมเดียวกับหน้า "ภาพรวม": night-2 / cream / gold
+import { SOURCE_LABEL } from "@/lib/analytics/source";
+
+export type AnalyticsSummary = {
+  pageviews: number;
+  sessions: number;
+  visitors: number;
+  sources: { source: string; sessions: number; visitors: number }[];
+  campaigns: { utm_source: string; utm_medium: string; utm_campaign: string; sessions: number }[];
+  countries: { country: string; visitors: number; pageviews: number }[];
+  top_pages: { path: string; pageviews: number }[];
+  daily: { day: string; pageviews: number; visitors: number }[];
+};
+
+const nf = new Intl.NumberFormat("th-TH");
+const regionTh = new Intl.DisplayNames(["th"], { type: "region" });
+const dayLabel = new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", timeZone: "UTC" });
+
+const flag = (code: string) =>
+  /^[A-Z]{2}$/.test(code) && code !== "XX"
+    ? String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)))
+    : "🏳️";
+
+function countryName(code: string) {
+  if (code === "XX") return "ไม่ทราบ";
+  try {
+    return regionTh.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+const panel = "rounded-2xl border border-cream/10 bg-night-2 p-5";
+const th = "pb-2 text-left text-xs font-normal text-cream/45";
+const td = "py-2.5 text-sm";
+
+export function StatCard({ label, hint, value }: { label: string; hint: string; value: number }) {
+  return (
+    <div className={panel}>
+      <p className="text-sm text-cream/60">{label}</p>
+      <p className="font-display mt-2 text-[2.2rem] leading-none tabular-nums text-gold-soft">{nf.format(value)}</p>
+      <p className="mt-2 text-xs text-cream/40">{hint}</p>
+    </div>
+  );
+}
+
+function Empty({ text = "ยังไม่มีข้อมูลในช่วงนี้" }: { text?: string }) {
+  return <p className="rounded-xl border border-dashed border-cream/15 px-4 py-6 text-center text-sm text-cream/50">{text}</p>;
+}
+
+function Share({ value, total }: { value: number; total: number }) {
+  const pct = total > 0 ? Math.round((value / total) * 100) : 0;
+  return (
+    <div className="flex items-center justify-end gap-2">
+      <div className="h-1.5 w-16 overflow-hidden rounded-full bg-cream/10 sm:w-20">
+        <div className="h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
+      </div>
+      <span className="w-9 text-right text-xs tabular-nums text-cream/50">{pct}%</span>
+    </div>
+  );
+}
+
+export function SourcesPanel({ rows }: { rows: AnalyticsSummary["sources"] }) {
+  const total = rows.reduce((a, r) => a + r.sessions, 0);
+  return (
+    <section className={panel}>
+      <h2 className="font-display mb-1 text-[1.2rem]">มาจากไหน</h2>
+      <p className="mb-3 text-xs text-cream/45">นับจากหน้าแรกที่เปิดในแต่ละ session</p>
+      {rows.length === 0 ? <Empty /> : (
+        <table className="w-full">
+          <thead><tr><th className={th}>แหล่งที่มา</th><th className={`${th} text-right`}>Sessions</th><th className={`${th} text-right`}>สัดส่วน</th></tr></thead>
+          <tbody className="divide-y divide-cream/10">
+            {rows.map((r) => (
+              <tr key={r.source}>
+                <td className={td}>{SOURCE_LABEL[r.source] ?? r.source}</td>
+                <td className={`${td} text-right tabular-nums`}>{nf.format(r.sessions)}</td>
+                <td className={td}><Share value={r.sessions} total={total} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
+
+export function CountriesPanel({ rows }: { rows: AnalyticsSummary["countries"] }) {
+  const total = rows.reduce((a, r) => a + r.visitors, 0);
+  return (
+    <section className={panel}>
+      <h2 className="font-display mb-1 text-[1.2rem]">ประเทศ</h2>
+      <p className="mb-3 text-xs text-cream/45">จากตำแหน่งเซิร์ฟเวอร์ของ Vercel (ไม่เก็บ IP)</p>
+      {rows.length === 0 ? <Empty /> : (
+        <table className="w-full">
+          <thead><tr><th className={th}>ประเทศ</th><th className={`${th} text-right`}>Visitors</th><th className={`${th} hidden text-right sm:table-cell`}>Pageviews</th><th className={`${th} text-right`}>สัดส่วน</th></tr></thead>
+          <tbody className="divide-y divide-cream/10">
+            {rows.map((r) => (
+              <tr key={r.country}>
+                <td className={td}><span className="mr-2">{flag(r.country)}</span>{countryName(r.country)}</td>
+                <td className={`${td} text-right tabular-nums`}>{nf.format(r.visitors)}</td>
+                <td className={`${td} hidden text-right tabular-nums text-cream/55 sm:table-cell`}>{nf.format(r.pageviews)}</td>
+                <td className={td}><Share value={r.visitors} total={total} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
+
+export function ListPanel({ title, note, head, rows, empty }: {
+  title: string; note?: string; head: [string, string]; rows: [string, string | null, number][]; empty: string;
+}) {
+  return (
+    <section className={panel}>
+      <h2 className="font-display mb-1 text-[1.2rem]">{title}</h2>
+      {note && <p className="mb-3 text-xs text-cream/45">{note}</p>}
+      {rows.length === 0 ? <Empty text={empty} /> : (
+        <table className="w-full">
+          <thead><tr><th className={th}>{head[0]}</th><th className={`${th} text-right`}>{head[1]}</th></tr></thead>
+          <tbody className="divide-y divide-cream/10">
+            {rows.map(([main, sub, n], i) => (
+              <tr key={i}>
+                <td className={`${td} max-w-0 pr-3`}>
+                  <span className="block truncate">{main}</span>
+                  {sub && <span className="block truncate text-xs text-cream/45">{sub}</span>}
+                </td>
+                <td className={`${td} w-24 text-right tabular-nums`}>{nf.format(n)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
+
+export function DailyPanel({ daily }: { daily: AnalyticsSummary["daily"] }) {
+  const max = Math.max(1, ...daily.map((d) => d.pageviews));
+  const label = (d: string) => dayLabel.format(new Date(`${d}T00:00:00Z`));
+  return (
+    <section className={panel}>
+      <h2 className="font-display mb-3 text-[1.2rem]">รายวัน <span className="text-xs text-cream/45">(pageviews · เวลาไทย)</span></h2>
+      {daily.length === 0 ? <Empty /> : (
+        <>
+          <div className="flex h-36 items-end gap-1" role="img" aria-label="กราฟจำนวนการเปิดหน้ารายวัน">
+            {daily.map((d) => (
+              <div key={d.day} className="group flex h-full flex-1 flex-col justify-end">
+                <div
+                  className="min-h-[2px] rounded-t bg-gold/60 transition group-hover:bg-gold"
+                  style={{ height: `${(d.pageviews / max) * 100}%` }}
+                  title={`${label(d.day)}: ${nf.format(d.pageviews)} pageviews · ${nf.format(d.visitors)} visitors`}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 flex justify-between text-xs text-cream/40">
+            <span>{label(daily[0].day)}</span>
+            <span>{label(daily[daily.length - 1].day)}</span>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
