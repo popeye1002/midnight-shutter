@@ -209,5 +209,21 @@
     "a4": "We mainly shoot in Bangkok and Nonthaburi (such as Wat Arun, Wat Pho and Memorial Bridge), and also take on-location work anywhere in Thailand. We guide your poses and find flattering light and angles throughout the shoot, so you will look natural even if you have never done a photo shoot before.",
     "q5": "Where can I ask questions or confirm my deposit payment?",
     "a5": "Chat with us, check available dates or send your deposit slip directly on LINE OA @485hgupv."
+  },
+  "cookies": {
+    "title": "This website uses cookies",
+    "body": "We use necessary cookies to make the site work, and we'd like your permission to use analytics cookies to count visitors and see where they come from, so we can improve the site. We don't store IP addresses or use advertising cookies. You can change your choice anytime under \"Cookie settings\" at the bottom of the page.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject",
+    "settings": "Cookie settings",
+    "save": "Save settings",
+    "close": "Close",
+    "necessaryTitle": "Necessary cookies",
+    "necessaryDesc": "Remember your language and cookie choice. These can't be turned off.",
+    "alwaysOn": "Always on",
+    "analyticsTitle": "Analytics cookies",
+    "analyticsDesc": "Anonymously count visitors, pages viewed, countries and referral channels (e.g. Facebook, LINE).",
+    "footerLink": "Cookie settings",
+    "saveError": "Couldn't save. Please try again."
   }
 }

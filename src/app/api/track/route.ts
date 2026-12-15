@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { classifySource, detectDevice, referrerHost } from "@/lib/analytics/source";
+import { cleanText as clean, clientIp, createRateLimiter, getCountry, isCrossSite } from "@/lib/analytics/request";
+import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 
 // Node runtime + ไม่ cache: ต้องรันทุกครั้งที่มีการเปิดหน้า
 export const runtime = "nodejs";
@@ -13,6 +15,7 @@ export const dynamic = "force-dynamic";
  * - ใช้ anon key เหมือน notify-line / get_busy_slots (โปรเจกต์นี้ไม่ใช้ service_role key ฝั่งเว็บ)
  * - ประเทศอ่านจาก header ของโฮสต์ที่ฝั่ง server เท่านั้น: x-vercel-ip-country -> cf-ipcountry -> ANALYTICS_DEV_COUNTRY (dev)
  * - visitor / session ใช้คุกกี้ httpOnly ของเว็บเอง ไม่เก็บ IP
+ * - PDPA: บันทึกเฉพาะผู้ชมที่ยินยอมคุกกี้สถิติแล้ว (คุกกี้ ms_consent ที่ /api/consent ตั้ง) — เช็กซ้ำฝั่ง server
  * - ตอบ 204 เสมอ (ไม่ทำให้หน้าเว็บพัง และไม่บอกสถานะภายใน)
  */
 
@@ -25,38 +28,8 @@ const BOT_RE =
   /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|lighthouse|headless|pingdom|uptime|vercel-screenshot/i;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// ---------- กันยิงรัว (in-memory ต่อ instance แบบเดียวกับ notify-line) ----------
-const hits = new Map<string, number[]>();
-const PER_IP_MAX = 120; // ต่อ IP ต่อ 10 นาที (คนจริงเปิดไม่ถึง)
-const PER_IP_WINDOW = 10 * 60_000;
-
-function rateLimited(ip: string, now: number): boolean {
-  const mine = (hits.get(ip) ?? []).filter((t) => now - t < PER_IP_WINDOW);
-  if (mine.length >= PER_IP_MAX) {
-    hits.set(ip, mine);
-    return true;
-  }
-  mine.push(now);
-  hits.set(ip, mine);
-  if (hits.size > 5000) for (const k of hits.keys()) if (!hits.get(k)?.some((t) => now - t < PER_IP_WINDOW)) hits.delete(k);
-  return false;
-}
-
-const clean = (v: unknown, max: number): string | null => {
-  if (typeof v !== "string") return null;
-  const t = v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
-  return t || null;
-};
-
-function getCountry(req: NextRequest): string | null {
-  const raw =
-    req.headers.get("x-vercel-ip-country") ??
-    req.headers.get("cf-ipcountry") ??
-    (process.env.NODE_ENV !== "production" ? process.env.ANALYTICS_DEV_COUNTRY ?? null : null);
-  const c = raw?.trim().toUpperCase() ?? null;
-  // XX = ไม่ทราบ, T1 = Tor (Cloudflare)
-  return c && /^[A-Z]{2}$/.test(c) && c !== "XX" && c !== "T1" ? c : null;
-}
+// กันยิงรัว: ต่อ IP 120 ครั้ง / 10 นาที (คนจริงเปิดไม่ถึง)
+const rateLimited = createRateLimiter(120, 10 * 60_000);
 
 const noContent = () => new NextResponse(null, { status: 204 });
 
@@ -69,12 +42,12 @@ export async function POST(req: NextRequest) {
     // กันบอต และกันเว็บอื่นยิงเข้ามา
     const ua = req.headers.get("user-agent") ?? "";
     if (!ua || BOT_RE.test(ua)) return noContent();
-    const site = req.headers.get("sec-fetch-site");
-    if (site && site !== "same-origin") return noContent();
+    if (isCrossSite(req)) return noContent();
+    // ยังไม่ยินยอม / ปฏิเสธคุกกี้สถิติ -> ไม่บันทึกและไม่ตั้งคุกกี้ใด ๆ
+    if (!parseConsent(req.cookies.get(CONSENT_COOKIE)?.value)?.analytics) return noContent();
     if (Number(req.headers.get("content-length") ?? 0) > 4_000) return noContent();
 
-    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-    if (rateLimited(ip, Date.now())) return noContent();
+    if (rateLimited(clientIp(req))) return noContent();
 
     const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) return noContent();
