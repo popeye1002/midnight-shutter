@@ -103,7 +103,7 @@
   },
   "contact": {
     "title": "문의하기",
-    "subtitle": "언제든 메시지 주세요. 빠르게 답변드립니다",
+    "subtitle": "날짜, 의상, 촬영 장소는 LINE으로 편하게 물어보세요",
     "open": "{name} 열기",
     "line": "LINE",
     "facebook": "Facebook",
@@ -146,8 +146,8 @@
     "lightNote": "대략적인 시간이며 계절과 날씨에 따라 달라집니다. 관리자에게 다시 확인해 주세요."
   },
   "rates": {
-    "title": "패키지와 가격",
-    "subtitle": "가격은 태국 바트 기준이며, 모든 패키지는 같은 기준으로 진행됩니다.",
+    "title": "가격",
+    "subtitle": "가격은 태국 바트 기준이며, 보정과 모든 JPG 파일이 포함됩니다.",
     "costume": "태국 전통의상 / 교복 / 사복",
     "costumeNote": "세 가지 모두 같은 요금",
     "graduation": "졸업식",
@@ -159,7 +159,7 @@
     "people": "{range}명",
     "extra": "3번째 사람부터 1인당 +{price}",
     "deposit": "예약금 {amount}",
-    "book": "이 패키지 예약",
+    "book": "이 패키지 선택",
     "perkLight": "깨끗한 빛과 색감, 행사에 적합",
     "perkJpg": "카메라 원본 JPG 전부 제공",
     "perkDeposit": "10% 예약금으로 예약",

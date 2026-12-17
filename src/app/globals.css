@@ -27,8 +27,38 @@
   --color-cream: #f2eadb;
   --color-mist: #a8a294;
 
+  /* ===== Design tokens ฝั่งลูกค้า "Rosewater" (ชมพูอ่อนอมงา / กุหลาบหม่น / ทองแชมเปญ / น้ำตาลเข้ม)
+     แก้ค่าสีจริงที่ :root ด้านล่าง ที่เดียว ทั้งเว็บเปลี่ยนตาม ===== */
+  --color-paper: var(--ms-paper);
+  --color-blush: var(--ms-blush);
+  --color-petal: var(--ms-petal);
+  --color-card: var(--ms-card);
+  --color-rose: var(--ms-rose);
+  --color-rosewood: var(--ms-rosewood);
+  --color-rosewood-deep: var(--ms-rosewood-deep);
+  --color-espresso: var(--ms-espresso);
+  --color-cocoa: var(--ms-cocoa);
+  --color-champagne: var(--ms-champagne);
+  --color-champagne-ink: var(--ms-champagne-ink);
+  --color-dusk: var(--ms-dusk);
+
   --font-sans: var(--stack-sans);
   --font-display: var(--stack-display);
+}
+
+:root {
+  --ms-paper: #f8eee9;        /* พื้นหลักของเว็บ: ชมพูอ่อนอมงา */
+  --ms-blush: #f1ddd6;        /* แถบพื้นสลับ / พื้นช่องรูป */
+  --ms-petal: #e6c3bb;        /* ชมพูกุหลาบหม่น: ชิป, เส้นเน้น */
+  --ms-card: #fdf8f5;         /* พื้นกล่องฟอร์ม / แผงสรุป */
+  --ms-rose: #c48e8a;         /* กุหลาบหม่น: ตกแต่ง ไม่ใช้กับตัวอักษรเล็ก */
+  --ms-rosewood: #8e4a52;     /* จุดเน้น: CTA / active (ตัวอักษรขาวบนพื้นนี้ ~6.9:1) */
+  --ms-rosewood-deep: #723841;/* CTA ตอน hover */
+  --ms-espresso: #2e2221;     /* ตัวอักษรหลัก (~13:1 บนพื้นหลัก) */
+  --ms-cocoa: #6b5551;        /* ตัวอักษรรอง (~6:1 บนพื้นหลัก) */
+  --ms-champagne: #b99a68;    /* ทองแชมเปญ: เส้นและรายละเอียด */
+  --ms-champagne-ink: #85673b;/* ทองแชมเปญสำหรับตัวอักษรเล็ก (~4.8:1) */
+  --ms-dusk: #6f6b8e;         /* ฟ้าโพล้เพล้ (ใช้ในแถบช่วงแสงเท่านั้น) */
 }
 
 /* ---------------------------------------------------------------
@@ -37,27 +67,27 @@
    (Han ของจีน/ญี่ปุ่น/เกาหลีหน้าตาต่างกัน จึงสลับลำดับตาม lang)
    --------------------------------------------------------------- */
 .site {
-  --stack-sans: var(--font-hanken), var(--font-plex-thai), var(--font-tc), var(--font-kr), var(--font-jp), system-ui, sans-serif;
-  --stack-display: var(--font-newsreader), var(--font-serif-thai), var(--font-serif-tc), var(--font-serif-kr), var(--font-serif-jp), Georgia, serif;
+  --stack-sans: var(--font-jost), var(--font-plex-thai), var(--font-tc), var(--font-kr), var(--font-jp), system-ui, sans-serif;
+  --stack-display: var(--font-bodoni), var(--font-taviraj), var(--font-serif-tc), var(--font-serif-kr), var(--font-serif-jp), Georgia, serif;
 
   font-family: var(--stack-sans);
-  background: var(--color-night);
-  color: var(--color-cream);
-  color-scheme: dark;
+  background: var(--ms-paper);
+  color: var(--ms-espresso);
+  color-scheme: light;
   line-height: 1.65;
   text-rendering: optimizeLegibility;
 }
 .site:lang(ja) {
-  --stack-sans: var(--font-hanken), var(--font-jp), var(--font-tc), var(--font-kr), var(--font-plex-thai), system-ui, sans-serif;
-  --stack-display: var(--font-newsreader), var(--font-serif-jp), var(--font-serif-tc), var(--font-serif-kr), var(--font-serif-thai), Georgia, serif;
+  --stack-sans: var(--font-jost), var(--font-jp), var(--font-tc), var(--font-kr), var(--font-plex-thai), system-ui, sans-serif;
+  --stack-display: var(--font-bodoni), var(--font-serif-jp), var(--font-serif-tc), var(--font-serif-kr), var(--font-taviraj), Georgia, serif;
 }
 .site:lang(ko) {
-  --stack-sans: var(--font-hanken), var(--font-kr), var(--font-jp), var(--font-tc), var(--font-plex-thai), system-ui, sans-serif;
-  --stack-display: var(--font-newsreader), var(--font-serif-kr), var(--font-serif-jp), var(--font-serif-tc), var(--font-serif-thai), Georgia, serif;
+  --stack-sans: var(--font-jost), var(--font-kr), var(--font-jp), var(--font-tc), var(--font-plex-thai), system-ui, sans-serif;
+  --stack-display: var(--font-bodoni), var(--font-serif-kr), var(--font-serif-jp), var(--font-serif-tc), var(--font-taviraj), Georgia, serif;
 }
 .site:lang(th) {
-  --stack-sans: var(--font-hanken), var(--font-plex-thai), var(--font-tc), var(--font-jp), var(--font-kr), system-ui, sans-serif;
-  --stack-display: var(--font-newsreader), var(--font-serif-thai), var(--font-serif-tc), var(--font-serif-jp), var(--font-serif-kr), Georgia, serif;
+  --stack-sans: var(--font-jost), var(--font-plex-thai), var(--font-tc), var(--font-jp), var(--font-kr), system-ui, sans-serif;
+  --stack-display: var(--font-bodoni), var(--font-taviraj), var(--font-serif-tc), var(--font-serif-jp), var(--font-serif-kr), Georgia, serif;
 }
 
 /* ภาษาไทยต้องการระยะบรรทัดมากกว่าเพื่อไม่ให้สระ/วรรณยุกต์ชนกัน; CJK ต้องการเล็กน้อย */
@@ -81,18 +111,32 @@
   line-height: 1.12;
   font-optical-sizing: auto;
 }
-.site:lang(th) .font-display { letter-spacing: 0; line-height: 1.32; }
+/* Bodoni ตัวใหญ่ต้องการช่องไฟแคบลงเล็กน้อย; ไทย (Taviraj) ต้องการบรรทัดสูงกว่า */
+.site .font-display { letter-spacing: -0.02em; line-height: 1.04; }
+.site:lang(th) .font-display { letter-spacing: 0; line-height: 1.3; font-weight: 300; }
+/* หัวข้อหน้าปก: ภาษาไทย/CJK คำยาวกว่า จึงลดขนาดลงเพื่อไม่ให้ตกหลายบรรทัด */
+.site .hero-title { font-size: clamp(2.7rem, 6.2vw, 5.4rem); }
+.site:lang(th) .hero-title, .site:lang(ja) .hero-title, .site:lang(ko) .hero-title, .site:lang(zh) .hero-title { font-size: clamp(2.3rem, 4.4vw, 3.9rem); }
 .site:lang(ja) .font-display, .site:lang(ko) .font-display, .site:lang(zh) .font-display {
   letter-spacing: 0.01em;
   line-height: 1.32;
   font-weight: 500;
 }
 
-.site ::selection { background: var(--color-gold); color: var(--color-night); }
-.site select option { background: var(--color-night-2); color: var(--color-cream); }
+.site ::selection { background: var(--ms-petal); color: var(--ms-espresso); }
+.site select option { background: var(--ms-card); color: var(--ms-espresso); }
 
-/* โฟกัสคีย์บอร์ดที่มองเห็นชัดทุกจุด (พื้นมืดใช้สีขาว) */
-.site :focus-visible { outline: 2px solid var(--color-gold-soft); outline-offset: 3px; }
+/* โฟกัสคีย์บอร์ดที่มองเห็นชัดทุกจุด */
+.site :focus-visible { outline: 2px solid var(--ms-rosewood); outline-offset: 3px; }
+
+/* ---------- องค์ประกอบ editorial ฝั่งลูกค้า ---------- */
+/* กรอบรูปทรงซุ้มโค้ง (อ้างอิงซุ้มประตู-หน้าต่างวัด) ใช้กับรูปหลักเท่านั้น */
+.arch { border-radius: 999px 999px 3px 3px; overflow: hidden; }
+/* ลิงก์ตัวหนังสือแบบขีดเส้นใต้บาง ๆ */
+.ms-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); transition: text-decoration-color 0.3s ease, color 0.3s ease; }
+.ms-link:hover { text-decoration-color: currentColor; }
+/* เส้นจุดนำสายตาในรายการราคา */
+.leader { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted color-mix(in oklab, var(--ms-espresso) 30%, transparent); transform: translateY(-0.35em); }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -101,13 +145,6 @@
 @keyframes ms-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ms-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .ms-fade { animation: ms-fade 0.25s ease both; }
-/* การ์ดภาพสไตล์โพลาลอยด์: เอียงเล็กน้อย ตั้งตรงนุ่ม ๆ เมื่อชี้/โฟกัส */
-.polaroid { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease; }
-.polaroid:hover, .polaroid:focus-within { transform: rotate(0deg) translateY(-6px) scale(1.02) !important; z-index: 5; }
-/* การ์ดทั่วไป: ยกขึ้นนุ่ม ๆ */
-.lift { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.45s ease, background-color 0.45s ease; }
-.lift:hover { transform: translateY(-4px); }
-.grain { background-image: radial-gradient(120% 80% at 80% 0%, rgba(201,163,91,0.14), transparent 60%), radial-gradient(90% 70% at 0% 100%, rgba(242,234,219,0.05), transparent 60%); }
 .ms-rise { animation: ms-rise 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {

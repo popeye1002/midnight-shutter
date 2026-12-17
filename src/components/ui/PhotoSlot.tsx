@@ -38,16 +38,16 @@ export default function PhotoSlot({
   if (failed) {
     return (
       <div
-        className={`relative flex flex-col items-center justify-center gap-2 overflow-hidden bg-night-3 text-center text-mist ${className}`}
+        className={`relative flex flex-col items-center justify-center gap-2 overflow-hidden bg-blush text-center text-cocoa ${className}`}
         role="img"
         aria-label={alt}
         data-placeholder={`public/images/${path}`}
       >
-        <div aria-hidden className="absolute inset-3 rounded-[inherit] border border-dashed border-gold/30" />
-        <Camera className="h-6 w-6 text-gold/70" aria-hidden />
+        <div aria-hidden className="absolute inset-3 rounded-[inherit] border border-dashed border-rosewood/30" />
+        <Camera className="h-6 w-6 text-rosewood/70" aria-hidden />
         <span className="px-4 text-xs leading-snug">
-          {hint ? <span className="block text-cream/70">{hint}</span> : null}
-          <span className="font-mono text-[11px] text-gold/80">{name}</span>
+          {hint ? <span className="block text-espresso/70">{hint}</span> : null}
+          <span className="font-mono text-[11px] text-rosewood/80">{name}</span>
         </span>
       </div>
     );

@@ -109,7 +109,7 @@
   },
   "contact": {
     "title": "聯絡我們",
-    "subtitle": "歡迎隨時傳訊息，我們會盡快回覆",
+    "subtitle": "檔期、服裝或拍攝地點，都可以透過 LINE 詢問",
     "open": "開啟 {name}",
     "line": "LINE",
     "facebook": "Facebook",
@@ -146,8 +146,8 @@
     "lightNote": "時間為大約值，會隨季節與天氣變動，請再與客服確認。"
   },
   "rates": {
-    "title": "方案與價格",
-    "subtitle": "價格以泰銖計，每個方案都是同樣的標準。",
+    "title": "價格",
+    "subtitle": "價格以泰銖計，已包含調光調色與全部 JPG 檔案。",
     "costume": "泰服／學生制服／便服",
     "costumeNote": "三種同價",
     "graduation": "畢業典禮",
@@ -159,7 +159,7 @@
     "people": "{range} 人",
     "extra": "第 3 人起每人加 {price}",
     "deposit": "訂金 {amount}",
-    "book": "預約此方案",
+    "book": "選擇此方案",
     "perkLight": "光線與色調乾淨，適合典禮",
     "perkJpg": "所有原始 JPG 全部給你",
     "perkDeposit": "預付 10% 訂金即可預約",
