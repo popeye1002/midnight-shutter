@@ -156,20 +156,20 @@
   }
 }
 
-/* ---------- หน้า Admin: ธีมเดียวกับหน้าลูกค้า ---------- */
+/* ---------- หน้า Admin: ธีม Rosewater เดียวกับหน้าลูกค้า (พื้นสว่าง อ่านข้อมูลง่าย) ---------- */
 .admin {
   --stack-sans: var(--font-inter), var(--font-thai), system-ui, sans-serif;
   --stack-display: var(--font-admin-serif), Georgia, serif;
   font-family: var(--stack-sans) !important;
-  background: var(--color-night) !important;
-  color: var(--color-cream) !important;
-  color-scheme: dark;
+  background: var(--ms-paper) !important;
+  color: var(--ms-espresso) !important;
+  color-scheme: light;
   line-height: 1.6;
 }
 .admin .font-display { line-height: 1.3; letter-spacing: 0; }
-.admin select option, .admin optgroup { background: var(--color-night-2); color: var(--color-cream); }
-.admin :focus-visible { outline: 2px solid var(--color-gold-soft); outline-offset: 2px; }
-.admin ::selection { background: var(--color-gold); color: var(--color-night); }
+.admin select option, .admin optgroup { background: var(--ms-card); color: var(--ms-espresso); }
+.admin :focus-visible { outline: 2px solid var(--ms-rosewood); outline-offset: 2px; }
+.admin ::selection { background: var(--ms-petal); color: var(--ms-espresso); }
 
 body {
   background: var(--background);

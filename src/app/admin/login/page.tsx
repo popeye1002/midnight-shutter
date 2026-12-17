@@ -33,8 +33,8 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-night px-4">
-      <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4 rounded-2xl border border-cream/10 bg-night-2 p-8">
+    <main className="flex min-h-screen items-center justify-center bg-paper px-4">
+      <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4 rounded-2xl border border-espresso/10 bg-card p-8">
         <div className="text-center">
           <Lock className="mx-auto mb-3 h-8 w-8" />
           <h1 className="text-xl font-semibold">Midnight Shutter</h1>
@@ -43,15 +43,15 @@ export default function AdminLoginPage() {
         <input
           type="email" required autoComplete="email" placeholder="อีเมล"
           value={email} onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-cream/15 px-3 py-2 text-sm outline-none focus:border-gold"
+          className="w-full rounded-lg border border-espresso/15 px-3 py-2 text-sm outline-none focus:border-rosewood"
         />
         <input
           type="password" required autoComplete="current-password" placeholder="รหัสผ่าน"
           value={password} onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-lg border border-cream/15 px-3 py-2 text-sm outline-none focus:border-gold"
+          className="w-full rounded-lg border border-espresso/15 px-3 py-2 text-sm outline-none focus:border-rosewood"
         />
-        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-        <button disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-full bg-gold py-2.5 text-sm font-medium text-night disabled:opacity-50">
+        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-700">{error}</p>}
+        <button disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-full bg-rosewood py-2.5 text-sm font-medium text-white disabled:opacity-50">
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
           เข้าสู่ระบบ
         </button>

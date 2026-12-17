@@ -44,11 +44,11 @@ export const STATUS_LABEL: Record<BookingStatus, string> = {
 };
 
 export const STATUS_STYLE: Record<BookingStatus, string> = {
-  pending_payment: "bg-amber-400/15 text-amber-200 ring-1 ring-amber-300/30",
-  confirmed: "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/30",
-  completed: "bg-sky-400/15 text-sky-200 ring-1 ring-sky-300/30",
-  delivered: "bg-gold/20 text-gold-soft ring-1 ring-gold/40",
-  cancelled: "bg-red-400/10 text-red-300 ring-1 ring-red-300/25",
+  pending_payment: "bg-amber-500/10 text-amber-800 ring-1 ring-amber-600/30",
+  confirmed: "bg-emerald-500/10 text-emerald-800 ring-1 ring-emerald-600/30",
+  completed: "bg-sky-500/10 text-sky-800 ring-1 ring-sky-600/30",
+  delivered: "bg-rosewood/20 text-rosewood ring-1 ring-rosewood/40",
+  cancelled: "bg-red-500/10 text-red-700 ring-1 ring-red-600/25",
 };
 
 export const SERVICE_LABEL: Record<ServiceType, string> = {
@@ -75,4 +75,4 @@ export const timeBkk = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
 
 export const inputCls =
-  "w-full rounded-xl border border-cream/15 bg-night-3 px-3.5 py-2.5 text-base text-cream outline-none transition placeholder:text-cream/30 focus:border-gold md:text-sm";
+  "w-full rounded-xl border border-espresso/15 bg-blush px-3.5 py-2.5 text-base text-espresso outline-none transition placeholder:text-espresso/30 focus:border-rosewood md:text-sm";

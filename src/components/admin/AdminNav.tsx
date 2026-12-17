@@ -25,7 +25,7 @@ export default function AdminNav() {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`min-h-10 shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${on ? "bg-gold/15 text-gold-soft" : "text-cream/65 hover:text-cream"}`}
+            className={`min-h-10 shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm transition ${on ? "bg-rosewood/15 text-rosewood" : "text-espresso/65 hover:text-espresso"}`}
           >
             {n.label}
           </Link>

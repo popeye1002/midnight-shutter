@@ -51,7 +51,7 @@ export default function BlockedDatesManager({ rows, today }: { rows: BlockedDate
 
   return (
     <div className="space-y-8">
-      <form onSubmit={onSubmit} className="space-y-3 rounded-2xl border border-cream/10 bg-night-2 p-5">
+      <form onSubmit={onSubmit} className="space-y-3 rounded-2xl border border-espresso/10 bg-card p-5">
         <h2 className="font-medium">ปิดรับงาน</h2>
         <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
         <div className="flex gap-4 text-sm">
@@ -67,8 +67,8 @@ export default function BlockedDatesManager({ rows, today }: { rows: BlockedDate
           </div>
         )}
         <input className={inputCls} placeholder="เหตุผล (ไม่บังคับ)" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} />
-        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-        <button disabled={busy} className="flex items-center gap-2 rounded-full bg-gold px-5 py-2 text-sm text-night disabled:opacity-50">
+        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-700">{error}</p>}
+        <button disabled={busy} className="flex items-center gap-2 rounded-full bg-rosewood px-5 py-2 text-sm text-white disabled:opacity-50">
           {busy && <Loader2 className="h-4 w-4 animate-spin" />} ปิดรับงาน
         </button>
         <p className="text-xs opacity-50">การปิดรับงานไม่กระทบคิวที่ลูกค้าจองและยืนยันไปแล้ว ต้องจัดการคิวเหล่านั้นแยกในหน้าคิวงาน</p>
@@ -77,7 +77,7 @@ export default function BlockedDatesManager({ rows, today }: { rows: BlockedDate
       {rows.length === 0 ? (
         <p className="text-sm opacity-60">ยังไม่มีวันที่ปิดรับงาน</p>
       ) : (
-        <ul className="divide-y divide-cream/10 rounded-2xl border border-cream/10 bg-night-2">
+        <ul className="divide-y divide-espresso/10 rounded-2xl border border-espresso/10 bg-card">
           {rows.map((r) => (
             <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
               <div>
@@ -89,7 +89,7 @@ export default function BlockedDatesManager({ rows, today }: { rows: BlockedDate
                   {r.reason ? ` · ${r.reason}` : ""}
                 </p>
               </div>
-              <button onClick={() => remove(r.id)} aria-label="ลบ" className="rounded p-2 text-red-300 hover:bg-red-500/10">
+              <button onClick={() => remove(r.id)} aria-label="ลบ" className="rounded p-2 text-red-700 hover:bg-red-500/10">
                 <Trash2 className="h-4 w-4" />
               </button>
             </li>

@@ -55,15 +55,15 @@ export default async function AnalyticsPage({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-[clamp(1.8rem,4vw,2.4rem)]">สถิติผู้ชม</h1>
-          <p className="mt-1 text-sm text-cream/55">ยอดผู้ชม แหล่งที่มา และประเทศ (เวลาไทย) · นับเฉพาะผู้ชมที่ยินยอมคุกกี้สถิติ</p>
+          <p className="mt-1 text-sm text-espresso/55">ยอดผู้ชม แหล่งที่มา และประเทศ (เวลาไทย) · นับเฉพาะผู้ชมที่ยินยอมคุกกี้สถิติ</p>
         </div>
-        <nav className="flex gap-1 rounded-full border border-cream/10 bg-night-2 p-1" aria-label="ช่วงเวลา">
+        <nav className="flex gap-1 rounded-full border border-espresso/10 bg-card p-1" aria-label="ช่วงเวลา">
           {(Object.keys(RANGES) as RangeKey[]).map((k) => (
             <Link
               key={k}
               href={`/admin/dashboard/analytics?range=${k}`}
               aria-current={k === key ? "page" : undefined}
-              className={`min-h-9 rounded-full px-4 py-1.5 text-sm transition ${k === key ? "bg-gold/15 text-gold-soft" : "text-cream/65 hover:text-cream"}`}
+              className={`min-h-9 rounded-full px-4 py-1.5 text-sm transition ${k === key ? "bg-rosewood/15 text-rosewood" : "text-espresso/65 hover:text-espresso"}`}
             >
               {RANGES[k].label}
             </Link>
@@ -72,7 +72,7 @@ export default async function AnalyticsPage({
       </div>
 
       {error || !s ? (
-        <p className="rounded-2xl border border-red-300/25 bg-red-400/10 px-5 py-4 text-sm text-red-200">
+        <p className="rounded-2xl border border-red-600/25 bg-red-500/10 px-5 py-4 text-sm text-red-800">
           โหลดสถิติไม่สำเร็จ — ตรวจว่ารัน migration 0009 แล้ว{error ? ` (${error.message})` : ""}
         </p>
       ) : (
@@ -93,7 +93,7 @@ export default async function AnalyticsPage({
           {consent ? (
             <ConsentPanel c={consent} />
           ) : (
-            <p className="rounded-2xl border border-dashed border-cream/15 px-5 py-4 text-sm text-cream/50">
+            <p className="rounded-2xl border border-dashed border-espresso/15 px-5 py-4 text-sm text-espresso/50">
               ยังดูข้อมูลการยินยอมคุกกี้ไม่ได้ — ตรวจว่ารัน migration 0010 แล้ว
             </p>
           )}

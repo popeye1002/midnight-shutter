@@ -111,7 +111,7 @@ export default function PackageManager({ packages }: { packages: Package[] }) {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={onSubmit} className="space-y-3 rounded-2xl border border-cream/10 bg-night-2 p-5">
+      <form onSubmit={onSubmit} className="space-y-3 rounded-2xl border border-espresso/10 bg-card p-5">
         <h2 className="font-medium">{editId ? "แก้ไขแพ็กเกจ" : "เพิ่มแพ็กเกจใหม่"}</h2>
         <div className="grid gap-2 sm:grid-cols-5">
           <input className={inputCls} placeholder="ชื่อ (ไทย) *" value={form.title_th} onChange={(e) => set("title_th", e.target.value)} />
@@ -167,14 +167,14 @@ export default function PackageManager({ packages }: { packages: Package[] }) {
           <input type="checkbox" checked={form.is_active} onChange={(e) => set("is_active", e.target.checked)} />
           เปิดใช้งาน (แสดงบนหน้าเว็บและให้ลูกค้าจองได้)
         </label>
-        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
+        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-700">{error}</p>}
         <div className="flex gap-2">
-          <button disabled={busy} className="flex items-center gap-2 rounded-full bg-gold px-5 py-2 text-sm text-night disabled:opacity-50">
+          <button disabled={busy} className="flex items-center gap-2 rounded-full bg-rosewood px-5 py-2 text-sm text-white disabled:opacity-50">
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
             {editId ? "บันทึกการแก้ไข" : "เพิ่มแพ็กเกจ"}
           </button>
           {editId && (
-            <button type="button" onClick={() => { setEditId(null); setForm(EMPTY); setError(null); }} className="rounded-full border border-cream/20 px-5 py-2 text-sm">
+            <button type="button" onClick={() => { setEditId(null); setForm(EMPTY); setError(null); }} className="rounded-full border border-espresso/20 px-5 py-2 text-sm">
               ยกเลิกการแก้ไข
             </button>
           )}
@@ -183,11 +183,11 @@ export default function PackageManager({ packages }: { packages: Package[] }) {
 
       <ul className="space-y-3">
         {packages.map((p) => (
-          <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cream/10 bg-night-2 p-4">
+          <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-espresso/10 bg-card p-4">
             <div>
               <p className="font-medium">
                 {p.title_th} <span className="opacity-50">/ {p.title_en} / {p.title_zh}{p.title_ko ? ` / ${p.title_ko}` : ""}{p.title_ja ? ` / ${p.title_ja}` : ""}</span>
-                {!p.is_active && <span className="ml-2 rounded-full bg-cream/10 px-2 py-0.5 text-xs">ปิดใช้งาน</span>}
+                {!p.is_active && <span className="ml-2 rounded-full bg-espresso/10 px-2 py-0.5 text-xs">ปิดใช้งาน</span>}
               </p>
               <p className="text-sm opacity-60">
                 {p.service_type ? SERVICE_LABEL[p.service_type] : "ไม่ระบุประเภท"} · {p.duration_minutes} นาที · {money(Number(p.price_thb), "THB")} / {money(Number(p.price_usd), "USD")} · มัดจำ {p.deposit_percent}%
@@ -195,13 +195,13 @@ export default function PackageManager({ packages }: { packages: Package[] }) {
               </p>
             </div>
             <div className="flex items-center gap-1">
-              <button onClick={() => toggleActive(p)} className="rounded-full border border-cream/20 px-3 py-1 text-xs">
+              <button onClick={() => toggleActive(p)} className="rounded-full border border-espresso/20 px-3 py-1 text-xs">
                 {p.is_active ? "ปิดใช้งาน" : "เปิดใช้งาน"}
               </button>
-              <button onClick={() => { setEditId(p.id); setForm(toForm(p)); setError(null); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="แก้ไข" className="rounded p-2 hover:bg-cream/10">
+              <button onClick={() => { setEditId(p.id); setForm(toForm(p)); setError(null); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="แก้ไข" className="rounded p-2 hover:bg-espresso/10">
                 <Pencil className="h-4 w-4" />
               </button>
-              <button onClick={() => remove(p)} aria-label="ลบ" className="rounded p-2 text-red-300 hover:bg-red-500/10">
+              <button onClick={() => remove(p)} aria-label="ลบ" className="rounded p-2 text-red-700 hover:bg-red-500/10">
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>

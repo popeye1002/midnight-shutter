@@ -78,7 +78,7 @@ export default function ContactManager({ links, loadError }: { links: ContactLin
   }
 
   return (
-    <form onSubmit={onSave} className="space-y-5 rounded-2xl border border-cream/10 bg-night-2 p-5">
+    <form onSubmit={onSave} className="space-y-5 rounded-2xl border border-espresso/10 bg-card p-5">
       <p className="text-sm opacity-70">
         ปุ่มติดต่อจะแสดงลอยมุมขวาล่างทุกหน้า และในส่วน “ติดต่อเรา” ท้ายหน้าแรก · ล้างช่องให้ว่างเพื่อลบช่องทางนั้น
       </p>
@@ -104,19 +104,19 @@ export default function ContactManager({ links, loadError }: { links: ContactLin
             <p className="text-xs opacity-50">{META[p].hint}</p>
             {rows[p].value.trim() && (
               href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="block truncate text-xs text-sky-300 underline">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="block truncate text-xs text-sky-700 underline">
                   ลิงก์ที่ลูกค้าจะเปิด: {href}
                 </a>
               ) : (
-                <p className="text-xs text-red-300">ค่านี้ไม่ถูกต้อง</p>
+                <p className="text-xs text-red-700">ค่านี้ไม่ถูกต้อง</p>
               )
             )}
           </div>
         );
       })}
-      {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-      {saved && <p role="status" className="rounded-lg bg-emerald-400/10 px-3 py-2 text-sm text-emerald-300">บันทึกแล้ว</p>}
-      <button disabled={busy} className="flex items-center gap-2 rounded-full bg-gold px-5 py-2 text-sm text-night disabled:opacity-50">
+      {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-700">{error}</p>}
+      {saved && <p role="status" className="rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700">บันทึกแล้ว</p>}
+      <button disabled={busy} className="flex items-center gap-2 rounded-full bg-rosewood px-5 py-2 text-sm text-white disabled:opacity-50">
         {busy && <Loader2 className="h-4 w-4 animate-spin" />}
         บันทึก
       </button>
