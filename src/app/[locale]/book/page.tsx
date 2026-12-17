@@ -37,7 +37,7 @@ export default async function BookPage({
       <main className="px-5 pb-24 pt-12 md:px-8 md:pt-16">
         <h1 className="font-display mx-auto mb-10 max-w-2xl text-[clamp(2rem,5vw,3.25rem)] md:mb-14">{t("title")}</h1>
         {packages.length === 0 ? (
-          <p className="text-center text-cream/60">{tp("empty")}</p>
+          <p className="text-center text-espresso/60">{tp("empty")}</p>
         ) : (
           <BookingForm packages={packages} initialPackageId={pkgId} faq={<BookingFaq />} />
         )}

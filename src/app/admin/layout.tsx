@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Admin ใช้ภาษาไทยอย่างเดียว ไม่มี locale prefix — ธีมเข้ม/ทอง/ครีมเดียวกับหน้าลูกค้า (class "admin" ใน globals.css)
+// Admin ใช้ภาษาไทยอย่างเดียว ไม่มี locale prefix — ธีม Rosewater เดียวกับหน้าลูกค้า (class "admin" ใน globals.css)
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th">

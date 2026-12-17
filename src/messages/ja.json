@@ -103,7 +103,7 @@
   },
   "contact": {
     "title": "お問い合わせ",
-    "subtitle": "お気軽にメッセージをどうぞ。すぐにお返事します",
+    "subtitle": "空き日程や衣装、撮影場所はLINEでお気軽にどうぞ",
     "open": "{name}を開く",
     "line": "LINE",
     "facebook": "Facebook",
@@ -146,8 +146,8 @@
     "lightNote": "時間は目安です。季節や天候で変わるため、受付担当にご確認ください。"
   },
   "rates": {
-    "title": "プランと料金",
-    "subtitle": "料金はタイバーツです。どのプランも同じ品質でお届けします。",
+    "title": "料金",
+    "subtitle": "料金はタイバーツです。色補正と全JPGデータが含まれます。",
     "costume": "タイ衣装／制服／私服",
     "costumeNote": "3 種類とも同じ料金",
     "graduation": "卒業式",
@@ -159,7 +159,7 @@
     "people": "{range} 名",
     "extra": "3 人目から 1 名につき +{price}",
     "deposit": "予約金 {amount}",
-    "book": "このプランを予約",
+    "book": "このプランを選ぶ",
     "perkLight": "光と色を澄んだ仕上がりに。式典にも",
     "perkJpg": "撮って出しの JPG をすべてお渡し",
     "perkDeposit": "予約金 10% で予約",

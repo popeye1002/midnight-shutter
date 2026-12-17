@@ -5,7 +5,7 @@
   },
   "nav": {
     "home": "Home",
-    "gallery": "Portfolio",
+    "gallery": "Work",
     "packages": "Packages",
     "book": "Book",
     "contact": "Contact",
@@ -15,16 +15,16 @@
   },
   "hero": {
     "eyebrow": "Bangkok Photography",
-    "title": "Riverside portraits in Bangkok,",
-    "subtitle": "Thai costume, school uniform, graduation and ordination shoots. Every JPG from the camera is yours. Book with a 10% deposit.",
+    "title": "Thai costume portraits",
+    "subtitle": "Shot at Wat Arun, Wat Pho and the old town: Thai costume, school uniform, graduation and ordination. Every JPG is yours. Book with a 10% deposit.",
     "cta": "Book on LINE",
     "prices": "See prices",
     "fromPrice": "From {price} / 30 min",
     "photoAlt": "Photo by Midnight Shutter",
-    "title2": "in beautiful light"
+    "title2": "by the river, in late light"
   },
   "gallery": {
-    "title": "Portfolio",
+    "title": "Work",
     "categories": {
       "all": "All",
       "thai-costume": "Thai Costume",
@@ -108,8 +108,8 @@
     "next": "Next"
   },
   "contact": {
-    "title": "Contact us",
-    "subtitle": "Message us anytime — we reply quickly",
+    "title": "Get in touch",
+    "subtitle": "Ask about dates, outfits or locations on LINE.",
     "open": "Open {name}",
     "line": "LINE",
     "facebook": "Facebook",
@@ -146,8 +146,8 @@
     "lightNote": "Approximate times; they shift with the season and weather. Confirm with our admin."
   },
   "rates": {
-    "title": "Packages and prices",
-    "subtitle": "Prices in Thai baht. Every package gets the same standard.",
+    "title": "Prices",
+    "subtitle": "In Thai baht. Colour editing and every JPG are included.",
     "costume": "Thai costume / School uniform / Casual",
     "costumeNote": "Same rate for all three",
     "graduation": "Graduation",
@@ -159,7 +159,7 @@
     "people": "{range} people",
     "extra": "From the 3rd person, +{price} each",
     "deposit": "Deposit {amount}",
-    "book": "Book this package",
+    "book": "Choose this package",
     "perkLight": "Clean light and colour, suited to ceremonies",
     "perkJpg": "Every JPG straight from the camera",
     "perkDeposit": "Book with a 10% deposit",

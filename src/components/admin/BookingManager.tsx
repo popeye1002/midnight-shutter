@@ -189,21 +189,21 @@ export default function BookingManager({
 
   const count = (s: BookingStatus | "all") => (s === "all" ? bookings.length : bookings.filter((b) => b.status === s).length);
   const chip = (on: boolean) =>
-    `min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition ${on ? "border-gold bg-gold text-night" : "border-cream/15 text-cream/75 hover:border-gold/60"}`;
+    `min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition ${on ? "border-rosewood bg-rosewood text-white" : "border-espresso/15 text-espresso/75 hover:border-rosewood/60"}`;
 
   return (
     <div className="space-y-5">
       {/* แถบเครื่องมือ */}
       <div className="flex flex-wrap items-center gap-3">
         <label className="relative min-w-0 flex-[1_1_16rem]">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/40" aria-hidden />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-espresso/40" aria-hidden />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นหาชื่อ / รหัสจอง / ช่องทางติดต่อ" className={`${inputCls} pl-10`} />
         </label>
         <select value={sort} onChange={(e) => setSort(e.target.value as "created" | "shoot")} className={`${inputCls.replace("w-full", "")} w-full sm:w-auto`} aria-label="เรียงลำดับ">
           <option value="created">จองล่าสุดก่อน</option>
           <option value="shoot">วันถ่ายใกล้สุดก่อน</option>
         </select>
-        <button onClick={startCreate} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-medium text-night transition hover:bg-gold-soft">
+        <button onClick={startCreate} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-rosewood px-5 text-sm font-medium text-white transition hover:bg-rosewood-deep">
           <Plus className="h-4 w-4" aria-hidden /> สร้างคิวใหม่
         </button>
       </div>
@@ -224,58 +224,58 @@ export default function BookingManager({
       </div>
 
       {error && (
-        <p role="alert" className="flex items-start justify-between gap-3 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <p role="alert" className="flex items-start justify-between gap-3 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700">
           {error}
           <button onClick={() => setError(null)} aria-label="ปิด"><X className="h-4 w-4" /></button>
         </p>
       )}
 
       {visible.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-cream/15 px-5 py-10 text-center text-sm text-cream/50">ไม่มีคิวตามตัวกรองนี้</p>
+        <p className="rounded-2xl border border-dashed border-espresso/15 px-5 py-10 text-center text-sm text-espresso/50">ไม่มีคิวตามตัวกรองนี้</p>
       ) : (
         <ul className="grid gap-4 lg:grid-cols-2">
           {visible.map((b) => (
-            <li key={b.id} className="flex flex-col rounded-2xl border border-cream/10 bg-night-2 p-5 transition hover:border-gold/30">
+            <li key={b.id} className="flex flex-col rounded-2xl border border-espresso/10 bg-card p-5 transition hover:border-rosewood/30">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-display truncate text-[1.25rem]">{b.customer_name}</p>
-                  <p className="mt-0.5 text-xs text-cream/45"><span className="font-mono">{b.booking_code}</span> · ภาษา {b.customer_locale}</p>
+                  <p className="mt-0.5 text-xs text-espresso/45"><span className="font-mono">{b.booking_code}</span> · ภาษา {b.customer_locale}</p>
                 </div>
                 <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${STATUS_STYLE[b.status]}`}>{STATUS_LABEL[b.status]}</span>
               </div>
 
               <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-                <dt className="text-cream/45">แพ็กเกจ</dt><dd>{b.packages?.title_th ?? "-"} · {b.people_count ?? 2} คน</dd>
-                <dt className="text-cream/45">วันเวลา</dt><dd>{dateTimeBkk(b.start_time_utc)}–{timeBkk(b.end_time_utc)} น.</dd>
-                <dt className="text-cream/45">ติดต่อ</dt><dd className="break-all">{b.contact_channel} · {b.contact_value}</dd>
-                {b.location && (<><dt className="text-cream/45">สถานที่</dt><dd>{b.location}</dd></>)}
-                {b.notes && (<><dt className="text-cream/45">หมายเหตุ</dt><dd className="whitespace-pre-line">{b.notes}</dd></>)}
+                <dt className="text-espresso/45">แพ็กเกจ</dt><dd>{b.packages?.title_th ?? "-"} · {b.people_count ?? 2} คน</dd>
+                <dt className="text-espresso/45">วันเวลา</dt><dd>{dateTimeBkk(b.start_time_utc)}–{timeBkk(b.end_time_utc)} น.</dd>
+                <dt className="text-espresso/45">ติดต่อ</dt><dd className="break-all">{b.contact_channel} · {b.contact_value}</dd>
+                {b.location && (<><dt className="text-espresso/45">สถานที่</dt><dd>{b.location}</dd></>)}
+                {b.notes && (<><dt className="text-espresso/45">หมายเหตุ</dt><dd className="whitespace-pre-line">{b.notes}</dd></>)}
               </dl>
 
-              <div className="mt-4 flex items-end justify-between gap-4 rounded-xl bg-night-3/70 px-4 py-3">
+              <div className="mt-4 flex items-end justify-between gap-4 rounded-xl bg-blush/70 px-4 py-3">
                 <div>
-                  <p className="text-xs text-cream/45">ยอดรวม</p>
+                  <p className="text-xs text-espresso/45">ยอดรวม</p>
                   <p className="tabular-nums">{money(Number(b.total_price), b.currency)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-cream/45">มัดจำ 10% · {b.payment_method}</p>
-                  <p className="font-display text-[1.35rem] tabular-nums text-gold-soft">{money(Number(b.deposit_amount), b.currency)}</p>
+                  <p className="text-xs text-espresso/45">มัดจำ 10% · {b.payment_method}</p>
+                  <p className="font-display text-[1.35rem] tabular-nums text-rosewood">{money(Number(b.deposit_amount), b.currency)}</p>
                 </div>
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {b.slip_url ? (
-                  <button onClick={() => openSlip(b)} disabled={busy === b.id} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-cream/20 px-4 text-sm hover:border-gold-soft">
+                  <button onClick={() => openSlip(b)} disabled={busy === b.id} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-espresso/20 px-4 text-sm hover:border-rosewood">
                     <FileImage className="h-4 w-4" aria-hidden /> ตรวจสลิป
                   </button>
                 ) : (
-                  <span className="text-xs text-amber-200/80">ยังไม่มีสลิปในระบบ</span>
+                  <span className="text-xs text-amber-800/80">ยังไม่มีสลิปในระบบ</span>
                 )}
                 {ACTIONS[b.status].map((a) => (
                   <button
                     key={a.to} disabled={busy === b.id} onClick={() => setStatus(b, a.to)}
                     className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm transition disabled:opacity-50 ${
-                      a.primary ? "bg-gold font-medium text-night hover:bg-gold-soft" : "border border-red-300/30 text-red-300 hover:bg-red-500/10"
+                      a.primary ? "bg-rosewood font-medium text-white hover:bg-rosewood-deep" : "border border-red-600/30 text-red-700 hover:bg-red-500/10"
                     }`}
                   >
                     {busy === b.id && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />}
@@ -283,16 +283,16 @@ export default function BookingManager({
                   </button>
                 ))}
               </div>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-cream/10 pt-3 text-sm text-cream/70">
-                <button onClick={() => copySummary(b)} className="inline-flex min-h-9 items-center gap-1.5 hover:text-gold-soft">
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-espresso/10 pt-3 text-sm text-espresso/70">
+                <button onClick={() => copySummary(b)} className="inline-flex min-h-9 items-center gap-1.5 hover:text-rosewood">
                   {copied === b.id ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
                   {copied === b.id ? "คัดลอกแล้ว" : "คัดลอกสรุปคิว"}
                 </button>
-                <a href={lineOaMessageUrl(summaryText(b))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 hover:text-gold-soft">
+                <a href={lineOaMessageUrl(summaryText(b))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 hover:text-rosewood">
                   <MessageCircle className="h-4 w-4" aria-hidden /> ส่งเข้า LINE {LINE_OA_ID}
                 </a>
                 {(b.status === "pending_payment" || b.status === "confirmed") && (
-                  <button onClick={() => startEdit(b)} className="inline-flex min-h-9 items-center gap-1.5 hover:text-gold-soft">
+                  <button onClick={() => startEdit(b)} className="inline-flex min-h-9 items-center gap-1.5 hover:text-rosewood">
                     <Pencil className="h-4 w-4" aria-hidden /> แก้ไขคิว
                   </button>
                 )}
@@ -305,22 +305,22 @@ export default function BookingManager({
       {/* ตรวจสลิป */}
       {slip && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm md:items-center md:p-6" role="dialog" aria-modal="true" aria-label="ตรวจสลิปมัดจำ" onClick={() => setSlip(null)}>
-          <div className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-cream/10 bg-night-2 md:rounded-3xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-cream/10 px-5 py-4">
+          <div className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-espresso/10 bg-card md:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-espresso/10 px-5 py-4">
               <div>
                 <p className="font-display text-[1.2rem]">ตรวจสลิป · {slip.b.customer_name}</p>
-                <p className="text-sm text-gold-soft">มัดจำที่ต้องได้รับ {money(Number(slip.b.deposit_amount), slip.b.currency)} ({slip.b.payment_method})</p>
+                <p className="text-sm text-rosewood">มัดจำที่ต้องได้รับ {money(Number(slip.b.deposit_amount), slip.b.currency)} ({slip.b.payment_method})</p>
               </div>
-              <button onClick={() => setSlip(null)} aria-label="ปิด" className="rounded-full p-2 hover:bg-cream/10"><X className="h-5 w-5" /></button>
+              <button onClick={() => setSlip(null)} aria-label="ปิด" className="rounded-full p-2 hover:bg-espresso/10"><X className="h-5 w-5" /></button>
             </div>
-            <div className="min-h-0 flex-1 overflow-auto bg-night-3 p-4">
+            <div className="min-h-0 flex-1 overflow-auto bg-blush p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={slip.url} alt={`สลิปของ ${slip.b.booking_code}`} className="mx-auto max-h-[60vh] w-auto rounded-lg" />
             </div>
-            <div className="flex flex-wrap justify-end gap-2 border-t border-cream/10 px-5 py-4">
-              <a href={slip.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-cream/20 px-4 text-sm">เปิดรูปเต็ม</a>
+            <div className="flex flex-wrap justify-end gap-2 border-t border-espresso/10 px-5 py-4">
+              <a href={slip.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-espresso/20 px-4 text-sm">เปิดรูปเต็ม</a>
               {slip.b.status === "pending_payment" && (
-                <button onClick={() => setStatus(slip.b, "confirmed")} disabled={busy === slip.b.id} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-gold px-5 text-sm font-medium text-night disabled:opacity-50">
+                <button onClick={() => setStatus(slip.b, "confirmed")} disabled={busy === slip.b.id} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-rosewood px-5 text-sm font-medium text-white disabled:opacity-50">
                   {busy === slip.b.id && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />} สลิปถูกต้อง · ยืนยันคิว
                 </button>
               )}
@@ -332,14 +332,14 @@ export default function BookingManager({
       {/* สร้าง / แก้ไขคิว */}
       {draft && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm md:items-center md:p-6" role="dialog" aria-modal="true" aria-label={draft.id ? "แก้ไขคิว" : "สร้างคิวใหม่"}>
-          <form onSubmit={saveDraft} className="flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-cream/10 bg-night-2 md:rounded-3xl">
-            <div className="flex items-center justify-between border-b border-cream/10 px-5 py-4">
+          <form onSubmit={saveDraft} className="flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-espresso/10 bg-card md:rounded-3xl">
+            <div className="flex items-center justify-between border-b border-espresso/10 px-5 py-4">
               <p className="font-display text-[1.3rem]">{draft.id ? "แก้ไขคิว" : "สร้างคิวใหม่"}</p>
-              <button type="button" onClick={() => setDraft(null)} aria-label="ปิด" className="rounded-full p-2 hover:bg-cream/10"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setDraft(null)} aria-label="ปิด" className="rounded-full p-2 hover:bg-espresso/10"><X className="h-5 w-5" /></button>
             </div>
             <div className="grid min-h-0 flex-1 gap-4 overflow-auto p-5 sm:grid-cols-2">
               <label className="sm:col-span-2">
-                <span className="mb-1.5 block text-sm text-cream/60">แพ็กเกจ (ตรงกับหน้าจองของลูกค้า)</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">แพ็กเกจ (ตรงกับหน้าจองของลูกค้า)</span>
                 <select required value={draft.package_id} onChange={(e) => setDraft({ ...draft, package_id: e.target.value })} className={inputCls}>
                   {SERVICES.map((s) => (
                     <optgroup key={s} label={SERVICE_LABEL[s]}>
@@ -354,45 +354,45 @@ export default function BookingManager({
                 </select>
               </label>
               <label>
-                <span className="mb-1.5 block text-sm text-cream/60">จำนวนคน</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">จำนวนคน</span>
                 <input type="number" min={1} max={30} value={draft.people} onChange={(e) => setDraft({ ...draft, people: Math.min(30, Math.max(1, Number(e.target.value) || 1)) })} className={inputCls} />
               </label>
               <label>
-                <span className="mb-1.5 block text-sm text-cream/60">ชำระมัดจำผ่าน</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">ชำระมัดจำผ่าน</span>
                 <select value={draft.payment_method} onChange={(e) => setDraft({ ...draft, payment_method: e.target.value as PaymentMethod })} className={inputCls}>
                   {METHODS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
                 </select>
               </label>
               <label>
-                <span className="mb-1.5 block text-sm text-cream/60">วันที่ถ่าย</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">วันที่ถ่าย</span>
                 <input type="date" required value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} className={inputCls} />
               </label>
               <label>
-                <span className="mb-1.5 block text-sm text-cream/60">เวลาเริ่ม (เวลาไทย)</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">เวลาเริ่ม (เวลาไทย)</span>
                 <input type="time" required step={900} value={draft.time} onChange={(e) => setDraft({ ...draft, time: e.target.value })} className={inputCls} />
               </label>
               <label>
-                <span className="mb-1.5 block text-sm text-cream/60">ชื่อลูกค้า</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">ชื่อลูกค้า</span>
                 <input required maxLength={120} value={draft.customer_name} onChange={(e) => setDraft({ ...draft, customer_name: e.target.value })} className={inputCls} />
               </label>
               <div className="flex gap-2">
                 <label className="w-28 shrink-0">
-                  <span className="mb-1.5 block text-sm text-cream/60">ช่องทาง</span>
+                  <span className="mb-1.5 block text-sm text-espresso/60">ช่องทาง</span>
                   <select value={draft.contact_channel} onChange={(e) => setDraft({ ...draft, contact_channel: e.target.value as ContactChannel })} className={inputCls}>
                     {CHANNELS.map((c) => <option key={c}>{c}</option>)}
                   </select>
                 </label>
                 <label className="min-w-0 flex-1">
-                  <span className="mb-1.5 block text-sm text-cream/60">ID / เบอร์</span>
+                  <span className="mb-1.5 block text-sm text-espresso/60">ID / เบอร์</span>
                   <input required maxLength={200} value={draft.contact_value} onChange={(e) => setDraft({ ...draft, contact_value: e.target.value })} className={inputCls} />
                 </label>
               </div>
               <label className="sm:col-span-2">
-                <span className="mb-1.5 block text-sm text-cream/60">สถานที่</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">สถานที่</span>
                 <input maxLength={200} value={draft.location} onChange={(e) => setDraft({ ...draft, location: e.target.value })} className={inputCls} />
               </label>
               <label className="sm:col-span-2">
-                <span className="mb-1.5 block text-sm text-cream/60">หมายเหตุ</span>
+                <span className="mb-1.5 block text-sm text-espresso/60">หมายเหตุ</span>
                 <textarea rows={2} maxLength={2000} value={draft.notes} onChange={(e) => setDraft({ ...draft, notes: e.target.value })} className={inputCls} />
               </label>
             </div>
@@ -401,13 +401,13 @@ export default function BookingManager({
               const cur = currencyFor(draft.payment_method);
               const a = pkg ? calcAmounts(pkg, cur, draft.people) : null;
               return (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-cream/10 px-5 py-4">
-                  <p className="text-sm text-cream/70">
-                    {a ? <>ยอดรวม <span className="tabular-nums text-cream">{money(a.total, cur)}</span> · มัดจำ {pkg?.deposit_percent}% <span className="font-display text-lg tabular-nums text-gold-soft">{money(a.deposit, cur)}</span></> : "เลือกแพ็กเกจ"}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-espresso/10 px-5 py-4">
+                  <p className="text-sm text-espresso/70">
+                    {a ? <>ยอดรวม <span className="tabular-nums text-espresso">{money(a.total, cur)}</span> · มัดจำ {pkg?.deposit_percent}% <span className="font-display text-lg tabular-nums text-rosewood">{money(a.deposit, cur)}</span></> : "เลือกแพ็กเกจ"}
                   </p>
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => setDraft(null)} className="min-h-11 rounded-full border border-cream/20 px-5 text-sm">ยกเลิก</button>
-                    <button type="submit" disabled={busy === "draft"} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-gold px-6 text-sm font-medium text-night disabled:opacity-50">
+                    <button type="button" onClick={() => setDraft(null)} className="min-h-11 rounded-full border border-espresso/20 px-5 text-sm">ยกเลิก</button>
+                    <button type="submit" disabled={busy === "draft"} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-rosewood px-6 text-sm font-medium text-white disabled:opacity-50">
                       {busy === "draft" && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />} บันทึกคิว
                     </button>
                   </div>

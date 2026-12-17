@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import PhotoSlot from "@/components/ui/PhotoSlot";
+import LocationIndex from "./LocationIndex";
 import { SHOW_TEAM_SECTION } from "@/lib/site-config";
 
 // ทีมงาน + โลเคชันหลัก + ช่วงแสงแนะนำ
@@ -21,90 +22,77 @@ const PLACES = [
 const DAY_START = 6;
 const DAY_END = 20;
 const LIGHT = [
-  { key: "morning", from: 7, to: 9, label: "07:00–09:00", tone: "bg-cream/70" },
-  { key: "golden", from: 16.5, to: 18, label: "16:30–18:00", tone: "bg-gold" },
-  { key: "evening", from: 18, to: 19.5, label: "18:00–19:30", tone: "bg-[#41508a]" },
+  { key: "morning", from: 7, to: 9, label: "07:00–09:00", tone: "bg-petal" },
+  { key: "golden", from: 16.5, to: 18, label: "16:30–18:00", tone: "bg-champagne" },
+  { key: "evening", from: 18, to: 19.5, label: "18:00–19:30", tone: "bg-dusk" },
 ] as const;
 const pct = (h: number) => `${((h - DAY_START) / (DAY_END - DAY_START)) * 100}%`;
 
 export default async function StudioSection() {
   const t = await getTranslations("studio");
+  const places = PLACES.map((p) => ({ key: p.key, file: p.file, name: t(p.key), note: t(`${p.key}Note`) }));
 
   return (
-    <section id="studio" className="scroll-mt-24 border-b border-cream/10">
-      <div className="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
+    <section id="studio" className="scroll-mt-24 bg-blush/60">
+      <div className="mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-36">
         {/* ทีม — ซ่อนอยู่ (SHOW_TEAM_SECTION = false ใน lib/site-config.ts) เปลี่ยนเป็น true เพื่อแสดงกลับ */}
         {SHOW_TEAM_SECTION && (
-        <div className="grid gap-12 md:grid-cols-[1fr_1.2fr] md:gap-16">
-          <div>
-            <h2 className="font-display text-[clamp(2rem,4.2vw,3.2rem)]">{t("title")}</h2>
-            <p className="mt-5 max-w-md text-cream/70">{t("body")}</p>
+          <div className="mb-28 grid gap-12 md:grid-cols-12 md:gap-8">
+            <div className="md:col-span-4">
+              <h2 className="font-display text-[clamp(2.2rem,4.4vw,3.6rem)]">{t("title")}</h2>
+              <p className="mt-6 max-w-sm text-cocoa">{t("body")}</p>
+            </div>
+            <ul className="grid grid-cols-2 gap-5 md:col-span-7 md:col-start-6 md:gap-8">
+              {TEAM.map((m, i) => (
+                <li key={m.key} className={i === 1 ? "mt-16" : ""}>
+                  <PhotoSlot file={m.file} alt={t(`${m.key}Name`)} hint={t(`${m.key}Role`)} className="aspect-[4/5] w-full rounded-[2px]" />
+                  <p className="font-display mt-5 text-[1.5rem]">{t(`${m.key}Name`)}</p>
+                  <p className="text-sm text-champagne-ink">{t(`${m.key}Role`)}</p>
+                  <p className="mt-2 text-sm text-cocoa">{t(`${m.key}Bio`)}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid grid-cols-2 gap-4 md:gap-6">
-            {TEAM.map((m) => (
-              <li key={m.key} className="lift">
-                <PhotoSlot file={m.file} alt={t(`${m.key}Name`)} hint={t(`${m.key}Role`)} className="aspect-[4/5] w-full rounded-2xl" />
-                <p className="mt-4 text-xs text-gold-soft">{t(`${m.key}Role`)}</p>
-                <p className="font-display mt-1 text-[1.4rem]">{t(`${m.key}Name`)}</p>
-                <p className="mt-2 text-sm text-cream/65">{t(`${m.key}Bio`)}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
         )}
 
-        {/* โลเคชัน */}
-        <h3 className={`font-display ${SHOW_TEAM_SECTION ? "mt-24" : ""} text-[clamp(1.6rem,3vw,2.2rem)]`}>{t("locationsTitle")}</h3>
-        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PLACES.map((p) => (
-            <li key={p.key} className="lift group overflow-hidden rounded-2xl border border-cream/10 bg-night-2 hover:border-gold/40">
-              <div className="overflow-hidden">
-                <PhotoSlot
-                  file={p.file}
-                  alt={t(p.key)}
-                  hint={t(p.key)}
-                  className="aspect-[4/3] w-full transition duration-700 group-hover:scale-[1.04]"
+        {/* โลเคชันหลัก: รูปใหญ่ + สารบัญชื่อสถานที่ */}
+        <h2 className="font-display mb-12 text-[clamp(2.2rem,4.4vw,3.6rem)] md:mb-16">{t("locationsTitle")}</h2>
+        <LocationIndex places={places} />
+
+        {/* ช่วงแสง: แถบเวลาทั้งวัน + คำอธิบาย 3 ช่วง */}
+        <div className="mt-28 md:mt-40">
+          <h3 className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)]">{t("lightTitle")}</h3>
+
+          <div className="mt-10">
+            <div className="relative h-[3px] bg-espresso/10" aria-hidden>
+              {LIGHT.map((l) => (
+                <span
+                  key={l.key}
+                  className={`absolute -inset-y-[3px] ${l.tone}`}
+                  style={{ left: pct(l.from), width: `calc(${pct(l.to)} - ${pct(l.from)})` }}
                 />
-              </div>
-              <div className="p-5">
-                <p className="font-display text-[1.3rem]">{t(p.key)}</p>
-                <p className="mt-1.5 text-sm text-cream/65">{t(`${p.key}Note`)}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        {/* ช่วงแสง: แถบเวลาทั้งวัน + การ์ดอธิบาย */}
-        <h3 className="font-display mt-24 text-[clamp(1.6rem,3vw,2.2rem)]">{t("lightTitle")}</h3>
-        <div className="mt-8 rounded-2xl border border-cream/10 bg-night-2 p-5 md:p-8">
-          <div className="relative h-3 rounded-full bg-night-3" aria-hidden>
-            {LIGHT.map((l) => (
-              <span
-                key={l.key}
-                className={`absolute inset-y-0 rounded-full ${l.tone}`}
-                style={{ left: pct(l.from), width: `calc(${pct(l.to)} - ${pct(l.from)})` }}
-              />
-            ))}
-          </div>
-          <div className="mt-2 flex justify-between text-[11px] tabular-nums text-mist" aria-hidden>
-            {[6, 9, 12, 15, 18, 20].map((h) => (
-              <span key={h}>{String(h).padStart(2, "0")}:00</span>
-            ))}
+              ))}
+            </div>
+            <div className="mt-3 flex justify-between text-[11px] tabular-nums text-cocoa" aria-hidden>
+              {[6, 9, 12, 15, 18, 20].map((h) => (
+                <span key={h}>{String(h).padStart(2, "0")}:00</span>
+              ))}
+            </div>
           </div>
 
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-espresso/15">
             {LIGHT.map((l) => (
-              <li key={l.key} className="rounded-xl bg-night-3/60 p-5">
-                <div className="flex items-center gap-2.5">
-                  <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${l.tone}`} />
-                  <span className="font-display text-[1.25rem]">{t(l.key)}</span>
+              <li key={l.key} className="md:px-8 md:first:pl-0 md:last:pr-0">
+                <div className="flex items-center gap-3">
+                  <span aria-hidden className={`h-2 w-6 ${l.tone}`} />
+                  <span className="text-sm tabular-nums text-champagne-ink">{l.label}</span>
                 </div>
-                <p className="mt-2 text-lg tabular-nums text-gold-soft">{l.label}</p>
-                <p className="mt-1 text-sm text-cream/65">{t(`${l.key}Note`)}</p>
+                <p className="font-display mt-4 text-[1.6rem]">{t(l.key)}</p>
+                <p className="mt-2 text-[0.95rem] text-cocoa">{t(`${l.key}Note`)}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-xs text-mist">{t("lightNote")}</p>
+          <p className="mt-10 text-xs text-cocoa">{t("lightNote")}</p>
         </div>
       </div>
     </section>

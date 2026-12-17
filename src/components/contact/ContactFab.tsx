@@ -50,7 +50,7 @@ export default function ContactFab({ contacts, title, chatLabel, moreLabel }: { 
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={c.openLabel}
-                className="flex items-center gap-3 rounded-full bg-night-2 py-1.5 pl-5 pr-1.5 text-sm font-medium text-cream shadow-[0_10px_30px_-6px_rgba(0,0,0,0.6)] ring-1 ring-cream/15 transition hover:-translate-y-0.5"
+                className="flex items-center gap-3 rounded-full bg-card py-1.5 pl-5 pr-1.5 text-sm font-medium text-espresso shadow-[0_10px_30px_-6px_rgba(90,50,50,0.18)] ring-1 ring-espresso/15 transition hover:-translate-y-0.5"
               >
                 {c.label}
                 <span className={`flex h-11 w-11 items-center justify-center rounded-full ${PLATFORM_STYLE[c.platform]}`}>
@@ -68,7 +68,7 @@ export default function ContactFab({ contacts, title, chatLabel, moreLabel }: { 
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={moreLabel}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-night-2 text-cream shadow-[0_10px_28px_-6px_rgba(0,0,0,0.6)] ring-1 ring-cream/15 transition hover:ring-gold/50"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-card text-espresso shadow-[0_10px_28px_-6px_rgba(90,50,50,0.18)] ring-1 ring-espresso/15 transition hover:ring-rosewood/50"
           >
             {open ? <X className="h-5 w-5" aria-hidden /> : <MoreHorizontal className="h-5 w-5" aria-hidden />}
           </button>
@@ -77,7 +77,7 @@ export default function ContactFab({ contacts, title, chatLabel, moreLabel }: { 
           href={LINE_OA_ADD_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-14 items-center gap-2.5 rounded-full bg-gold pl-2 pr-6 font-medium text-night shadow-[0_14px_36px_-8px_rgba(201,163,91,0.55)] transition hover:-translate-y-0.5 hover:bg-gold-soft"
+          className="flex h-14 items-center gap-2.5 rounded-full bg-rosewood pl-2 pr-6 font-medium text-white shadow-[0_14px_36px_-8px_rgba(142,74,82,0.35)] transition hover:-translate-y-0.5 hover:bg-rosewood-deep"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#06C755] text-white">
             <PlatformIcon platform="line" className="h-5 w-5" />

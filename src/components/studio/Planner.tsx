@@ -82,21 +82,21 @@ export default function Planner({ groups }: { groups: RateGroup[] }) {
     setTimeout(() => setCopyState("idle"), 2500);
   }
 
-  const field = "min-h-12 w-full rounded-xl border border-cream/15 bg-night-3 px-4 text-base text-cream outline-none transition focus:border-gold";
+  const field = "min-h-12 w-full rounded-[6px] border border-espresso/20 bg-card px-4 text-base text-espresso outline-none transition-colors focus:border-rosewood";
   const chip = (on: boolean) =>
-    `min-h-11 rounded-full border px-4 text-sm transition ${on ? "border-gold bg-gold text-night" : "border-cream/15 text-cream/80 hover:border-gold/60"}`;
-  const label = "mb-2 block text-sm text-mist";
+    `min-h-11 rounded-full border px-4 text-sm transition-colors ${on ? "border-rosewood bg-rosewood text-white" : "border-espresso/20 text-espresso hover:border-rosewood"}`;
+  const label = "mb-2.5 block text-sm text-cocoa";
   const today = new Date();
   const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
   return (
-    <section id="plan" className="scroll-mt-24 border-b border-cream/10">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-        <div>
-          <h2 className="font-display text-[clamp(2rem,4.2vw,3.2rem)]">{t("title")}</h2>
-          <p className="mt-4 max-w-lg text-cream/70">{t("subtitle")}</p>
+    <section id="plan" className="scroll-mt-24 bg-blush/60">
+      <div className="mx-auto grid max-w-[1280px] gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <h2 className="font-display text-[clamp(2.4rem,5vw,4rem)]">{t("title")}</h2>
+          <p className="mt-6 max-w-md text-cocoa">{t("subtitle")}</p>
 
-          <div className="mt-10 space-y-7">
+          <div className="mt-14 space-y-8">
             <fieldset>
               <legend className={label}>{t("type")}</legend>
               <div className="flex flex-wrap gap-2">
@@ -166,29 +166,29 @@ export default function Planner({ groups }: { groups: RateGroup[] }) {
         </div>
 
         {/* สรุป + ปุ่มส่ง */}
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-3xl border border-gold/25 bg-night-2 p-6 md:p-8">
+        <aside className="lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:self-start">
+          <div className="rounded-[8px] bg-card p-6 shadow-[0_30px_60px_-40px_rgba(90,50,50,0.35)] md:p-9">
             {total !== null && (
-              <div className="flex items-end justify-between gap-4 border-b border-cream/10 pb-5">
+              <div className="flex items-end justify-between gap-4 border-b border-espresso/10 pb-6">
                 <div>
-                  <p className="text-sm text-mist">{t("estimate")}</p>
-                  <p className="font-display text-[2.2rem] tabular-nums leading-none text-cream">{money(total)}</p>
+                  <p className="text-sm text-cocoa">{t("estimate")}</p>
+                  <p className="font-display mt-1 text-[2.6rem] tabular-nums leading-none text-espresso">{money(total)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm text-mist">{t("depositLabel")}</p>
-                  <p className="text-xl tabular-nums text-gold-soft">{money(depositOf(total, group.options.find((o) => o.id === optionId)?.depositPercent))}</p>
+                  <p className="text-sm text-cocoa">{t("depositLabel")}</p>
+                  <p className="text-xl tabular-nums text-rosewood">{money(depositOf(total, group.options.find((o) => o.id === optionId)?.depositPercent))}</p>
                 </div>
               </div>
             )}
 
             <label className="mt-5 block">
-              <span className="mb-2 block text-sm text-mist">{t("summary")}</span>
+              <span className="mb-2 block text-sm text-cocoa">{t("summary")}</span>
               <textarea
                 readOnly
                 value={summary}
                 rows={10}
                 onFocus={(e) => e.currentTarget.select()}
-                className="w-full resize-none rounded-xl border border-cream/10 bg-night-3 p-4 text-sm leading-relaxed text-cream/85 outline-none focus:border-gold"
+                className="w-full resize-none rounded-[6px] border border-espresso/10 bg-paper p-4 text-sm leading-relaxed text-espresso/85 outline-none focus:border-rosewood"
               />
             </label>
 
@@ -197,26 +197,26 @@ export default function Planner({ groups }: { groups: RateGroup[] }) {
                 href={lineOaMessageUrl(summary)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold px-5 font-medium text-night transition hover:bg-gold-soft"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-rosewood px-5 text-white transition-colors hover:bg-rosewood-deep"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden /> {t("sendLine")}
               </a>
               <button
                 type="button"
                 onClick={copy}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-cream/20 px-5 text-cream transition hover:border-gold-soft hover:text-gold-soft"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-espresso/25 px-5 text-espresso transition-colors hover:border-rosewood hover:text-rosewood"
               >
                 {copyState === "done" ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
                 {copyState === "done" ? t("copied") : t("copy")}
               </button>
             </div>
-            <p aria-live="polite" className="mt-2 min-h-5 text-xs text-gold-soft">{copyState === "fail" ? t("copyFail") : ""}</p>
+            <p aria-live="polite" className="mt-2 min-h-5 text-xs text-rosewood">{copyState === "fail" ? t("copyFail") : ""}</p>
 
-            <div className="mt-3 flex flex-col gap-2 border-t border-cream/10 pt-5 text-sm">
-              <a href={LINE_OA_ADD_URL} target="_blank" rel="noopener noreferrer" className="text-cream/75 underline decoration-cream/25 underline-offset-4 hover:text-gold-soft">
+            <div className="mt-3 flex flex-col gap-2.5 border-t border-espresso/10 pt-5 text-sm">
+              <a href={LINE_OA_ADD_URL} target="_blank" rel="noopener noreferrer" className="ms-link text-cocoa hover:text-rosewood">
                 {t("addFriend", { id: LINE_OA_ID })}
               </a>
-              <Link href="/book" className="text-cream/75 underline decoration-cream/25 underline-offset-4 hover:text-gold-soft">
+              <Link href="/book" className="ms-link text-cocoa hover:text-rosewood">
                 {t("onlineBook")}
               </Link>
             </div>

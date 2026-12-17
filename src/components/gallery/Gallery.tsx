@@ -90,12 +90,12 @@ export default function Gallery({ items, categories }: { items: PortfolioItem[];
   };
 
   return (
-    <section ref={sectionRef} id="gallery" className="mx-auto max-w-[1240px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
-      <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
-        <h2 className="font-display text-[clamp(2rem,4.6vw,3.5rem)]">{t("title")}</h2>
+    <section ref={sectionRef} id="gallery" className="mx-auto max-w-[1280px] scroll-mt-20 px-5 py-24 md:px-10 md:py-36">
+      <div className="mb-12 flex flex-col gap-8 md:mb-16 md:flex-row md:items-end md:justify-between">
+        <h2 className="font-display text-[clamp(2.6rem,6vw,4.8rem)]">{t("title")}</h2>
 
         <div
-          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-end md:overflow-visible md:px-0"
+          className="no-scrollbar -mx-5 flex gap-7 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-end md:gap-x-8 md:gap-y-2 md:overflow-visible md:px-0"
           role="group"
           aria-label={t("title")}
         >
@@ -105,10 +105,10 @@ export default function Gallery({ items, categories }: { items: PortfolioItem[];
               type="button"
               onClick={() => pickFilter(f.slug)}
               aria-pressed={current === f.slug}
-              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-5 text-sm transition ${
+              className={`min-h-11 shrink-0 whitespace-nowrap border-b text-[0.95rem] transition-colors ${
                 current === f.slug
-                  ? "border-gold bg-gold text-night"
-                  : "border-cream/20 text-cream/80 hover:border-cream/60 hover:text-cream"
+                  ? "border-rosewood text-rosewood"
+                  : "border-transparent text-cocoa hover:text-espresso"
               }`}
             >
               {f.label}
@@ -118,25 +118,25 @@ export default function Gallery({ items, categories }: { items: PortfolioItem[];
       </div>
 
       {visible.length === 0 ? (
-        <p className="py-16 text-center text-cream/60">{t("empty")}</p>
+        <p className="py-16 text-center text-cocoa">{t("empty")}</p>
       ) : (
         <div
           key={current}
-          className="ms-fade -m-1.5 grid grid-flow-row-dense grid-cols-2 md:-m-2.5 md:grid-cols-3 lg:grid-cols-4"
+          className="ms-fade -m-1.5 grid grid-flow-row-dense grid-cols-2 md:-m-3 md:grid-cols-3 lg:grid-cols-4"
         >
           {shown.map((item, i) => {
             const f = frameFor(ratios[item.id]);
             return (
               <div
                 key={item.id}
-                className={`p-1.5 md:p-2.5 ${f.landscape ? "col-span-2" : ""}`}
+                className={`p-1.5 md:p-3 ${f.landscape ? "col-span-2" : ""}`}
                 style={{ aspectRatio: f.landscape ? LANDSCAPE_FRAME : PORTRAIT_FRAME }}
               >
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`${t("lightbox.view")}: ${altOf(item)}`}
-                  className="group relative block h-full w-full overflow-hidden rounded-[4px] bg-night-3 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)]"
+                  className="group relative block h-full w-full overflow-hidden rounded-[2px] bg-blush"
                 >
                   {f.contain && (
                     // ภาพสัดส่วนสุดขั้ว: พื้นหลังเบลอจากภาพเดียวกัน + ภาพเต็มไม่ตัดด้านบน
@@ -149,11 +149,8 @@ export default function Gallery({ items, categories }: { items: PortfolioItem[];
                     sizes={f.landscape ? "(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"}
                     onLoad={(e) => setRatio(item.id, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
                     style={{ objectPosition: f.position }}
-                    className={`${f.contain ? "object-contain" : "object-cover"} transition duration-[900ms] ease-out group-hover:scale-[1.025]`}
+                    className={`${f.contain ? "object-contain" : "object-cover"} transition duration-[900ms] ease-out group-hover:scale-[1.02]`}
                   />
-                  {/* ขอบทองบาง ๆ + เงาไล่ด้านล่างเมื่อชี้ */}
-                  <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[4px] ring-1 ring-inset ring-cream/[0.06] transition duration-500 group-hover:ring-gold/50" />
-                  <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night/70 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
                 </button>
               </div>
             );
@@ -162,13 +159,13 @@ export default function Gallery({ items, categories }: { items: PortfolioItem[];
       )}
 
       {hasMore && (
-        <div className="mt-12 flex flex-col items-center gap-3 md:mt-16">
-          <p className="text-xs tabular-nums text-mist">{t("showing", { shown: shown.length, total: visible.length })}</p>
+        <div className="mt-14 flex flex-col items-center gap-4 md:mt-20">
+          <p className="text-xs tabular-nums text-cocoa">{t("showing", { shown: shown.length, total: visible.length })}</p>
           <button
             type="button"
             onClick={toggleMore}
             aria-expanded={expanded}
-            className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-gold/50 px-8 text-[0.95rem] text-gold-soft transition hover:border-gold hover:bg-gold hover:text-night"
+            className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-espresso/30 px-8 text-[0.95rem] text-espresso transition-colors hover:border-rosewood hover:bg-rosewood hover:text-white"
           >
             {expanded ? t("seeLess") : t("seeMore")}
             <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${expanded ? "rotate-180" : "group-hover:translate-y-0.5"}`} aria-hidden />

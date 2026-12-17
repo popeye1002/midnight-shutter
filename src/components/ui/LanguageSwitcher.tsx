@@ -63,7 +63,7 @@ export default function LanguageSwitcher() {
         aria-haspopup="true"
         aria-expanded={open}
         disabled={isPending}
-        className="flex h-10 items-center gap-1.5 rounded-full border border-cream/15 px-3.5 text-sm transition hover:border-gold/60 disabled:opacity-60"
+        className="flex h-10 items-center gap-1.5 rounded-full border border-espresso/15 px-3.5 text-sm transition hover:border-rosewood/60 disabled:opacity-60"
       >
         <Globe className="h-4 w-4" aria-hidden />
         <span>{current.label}</span>
@@ -71,7 +71,7 @@ export default function LanguageSwitcher() {
       </button>
 
       {open && (
-        <ul className="ms-fade absolute right-0 top-full z-40 mt-2 w-44 overflow-hidden rounded-2xl bg-night-2 py-1.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)] ring-1 ring-cream/15">
+        <ul className="ms-fade absolute right-0 top-full z-40 mt-2 w-44 overflow-hidden rounded-2xl bg-card py-1.5 shadow-[0_12px_40px_-8px_rgba(90,50,50,0.18)] ring-1 ring-espresso/15">
           {OPTIONS.map((opt) => (
             <li key={opt.code}>
               <button
@@ -79,8 +79,8 @@ export default function LanguageSwitcher() {
                 lang={opt.code}
                 aria-current={locale === opt.code ? "true" : undefined}
                 onClick={() => switchTo(opt.code)}
-                className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-sm transition hover:bg-cream/[0.05] ${
-                  locale === opt.code ? "font-medium text-gold-soft" : ""
+                className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-sm transition hover:bg-espresso/[0.05] ${
+                  locale === opt.code ? "font-medium text-rosewood" : ""
                 }`}
               >
                 {FULL[opt.code]}

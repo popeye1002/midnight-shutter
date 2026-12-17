@@ -15,13 +15,13 @@ const CHANNELS: ContactChannel[] = ["LINE", "IG", "WhatsApp", "Email"];
 const METHODS: PaymentMethod[] = ["promptpay", "paypal", "wise"];
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const input =
-  "w-full rounded-xl border border-cream/20 bg-night-2 px-4 py-3 text-base outline-none transition placeholder:text-cream/35 focus:border-gold focus:ring-2 focus:ring-gold/25";
+  "w-full rounded-xl border border-espresso/20 bg-card px-4 py-3 text-base outline-none transition placeholder:text-espresso/35 focus:border-rosewood focus:ring-2 focus:ring-rosewood/25";
 
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <fieldset className="space-y-4 rounded-2xl bg-night-2 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.3)] ring-1 ring-cream/10 md:p-7">
+    <fieldset className="space-y-4 rounded-2xl bg-card p-5 shadow-[0_1px_2px_rgba(90,50,50,0.18)] ring-1 ring-espresso/10 md:p-7">
       <legend className="float-left mb-1 flex w-full items-center gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-sm text-night">{n}</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rosewood text-sm text-white">{n}</span>
         <span className="font-display text-[1.35rem]">{title}</span>
       </legend>
       <div className="clear-both space-y-4 pt-1">{children}</div>
@@ -32,7 +32,7 @@ function Section({ n, title, children }: { n: number; title: string; children: R
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-cream/80">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-espresso/80">{label}</span>
       {children}
     </label>
   );
@@ -48,7 +48,7 @@ function PromptPayQr({ missingLabel }: { missingLabel: string }) {
     <img
       src="/images/payment/promptpay-qr.png" alt="PromptPay QR" width={220} height={220}
       onError={() => setFailed(true)}
-      className="mx-auto rounded-xl border border-cream/10 bg-night-2 p-2"
+      className="mx-auto rounded-xl border border-espresso/10 bg-card p-2"
     />
   );
 }
@@ -201,12 +201,12 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
 
   if (doneCode) {
     return (
-      <div className="ms-rise mx-auto max-w-lg rounded-3xl bg-night-2 p-8 text-center shadow-[0_1px_2px_rgba(0,0,0,0.3)] ring-1 ring-cream/10 md:p-12">
-        <CheckCircle2 className="mx-auto mb-5 h-12 w-12 text-gold-soft" aria-hidden />
+      <div className="ms-rise mx-auto max-w-lg rounded-3xl bg-card p-8 text-center shadow-[0_1px_2px_rgba(90,50,50,0.18)] ring-1 ring-espresso/10 md:p-12">
+        <CheckCircle2 className="mx-auto mb-5 h-12 w-12 text-rosewood" aria-hidden />
         <h2 className="font-display text-[1.9rem]">{t("success.title")}</h2>
-        <p className="mx-auto mt-3 max-w-sm text-cream/70">{t("success.body", { channel })}</p>
-        <div className="mt-8 rounded-2xl bg-cream/[0.05] px-6 py-5">
-          <p className="text-sm text-cream/60">{t("success.code")}</p>
+        <p className="mx-auto mt-3 max-w-sm text-espresso/70">{t("success.body", { channel })}</p>
+        <div className="mt-8 rounded-2xl bg-espresso/[0.05] px-6 py-5">
+          <p className="text-sm text-espresso/60">{t("success.code")}</p>
           <p className="mt-1 select-all font-mono text-[1.75rem] font-semibold tracking-wide">{doneCode}</p>
         </div>
       </div>
@@ -229,13 +229,13 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
           const isCurrent = i === currentStep || (currentStep === -1 && i === 3);
           return (
             <li key={st.label} aria-current={isCurrent ? "step" : undefined} className="min-w-0">
-              <span className={`block h-1 rounded-full transition-colors ${st.done || isCurrent ? "bg-gold" : "bg-cream/15"}`} />
+              <span className={`block h-1 rounded-full transition-colors ${st.done || isCurrent ? "bg-rosewood" : "bg-espresso/15"}`} />
               <span
                 className={`mt-2 flex items-center gap-1 text-xs leading-snug ${
-                  isCurrent ? "font-medium text-cream" : st.done ? "text-cream/70" : "text-cream/40"
+                  isCurrent ? "font-medium text-espresso" : st.done ? "text-espresso/70" : "text-espresso/40"
                 } ${isCurrent ? "" : "max-sm:hidden"}`}
               >
-                {st.done ? <Check className="h-3.5 w-3.5 shrink-0 text-gold-soft" aria-hidden /> : <span className="tabular-nums">{i + 1}</span>}
+                {st.done ? <Check className="h-3.5 w-3.5 shrink-0 text-rosewood" aria-hidden /> : <span className="tabular-nums">{i + 1}</span>}
                 <span className="truncate">{st.label}</span>
               </span>
             </li>
@@ -250,24 +250,24 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
             return (
               <label
                 key={p.id}
-                className={`relative block cursor-pointer rounded-xl border p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-soft md:p-5 ${
-                  selected ? "border-gold bg-cream/[0.05] ring-1 ring-gold" : "border-cream/15 hover:border-cream/40"
+                className={`relative block cursor-pointer rounded-xl border p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-rosewood md:p-5 ${
+                  selected ? "border-rosewood bg-espresso/[0.05] ring-1 ring-rosewood" : "border-espresso/15 hover:border-espresso/40"
                 }`}
               >
                 <input type="radio" name="pkg" className="sr-only" checked={selected} onChange={() => { setPkgId(p.id); setDate(""); setSlot(null); }} />
                 <span className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                   <span className="min-w-0">
                     <span className="font-display block text-[1.2rem]">{pick(p, "title", locale)}</span>
-                    <span className="mt-0.5 block text-sm text-cream/60">
+                    <span className="mt-0.5 block text-sm text-espresso/60">
                       {tp("duration", { minutes: p.duration_minutes })} · {tp("deposit", { percent: p.deposit_percent })}
                     </span>
                     {pick(p, "description", locale) && (
-                      <span className="mt-1 block text-sm text-gold-soft/90">{pick(p, "description", locale)}</span>
+                      <span className="mt-1 block text-sm text-rosewood/90">{pick(p, "description", locale)}</span>
                     )}
                   </span>
                   <span className="flex shrink-0 items-center justify-between gap-2 font-medium sm:justify-end sm:text-right">
                     {priceLabel(p, locale)}
-                    <span className={`flex h-5 w-5 items-center justify-center rounded-full border ${selected ? "border-gold bg-gold text-night" : "border-cream/25"}`}>
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full border ${selected ? "border-rosewood bg-rosewood text-white" : "border-espresso/25"}`}>
                       {selected && <Check className="h-3 w-3" aria-hidden />}
                     </span>
                   </span>
@@ -277,11 +277,11 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
           })}
         </div>
         {pkg && (
-          <label className="mt-1 flex items-center justify-between gap-4 rounded-xl border border-cream/15 px-4 py-3">
+          <label className="mt-1 flex items-center justify-between gap-4 rounded-xl border border-espresso/15 px-4 py-3">
             <span>
               <span className="block text-sm">{t("people")}</span>
               {Number(pkg.extra_person_thb ?? 0) > 0 && (
-                <span className="block text-xs text-cream/60">
+                <span className="block text-xs text-espresso/60">
                   {t("peopleExtra", { from: (pkg.base_people ?? 2) + 1, price: formatMoney(Number(currency === "THB" ? pkg.extra_person_thb : pkg.extra_person_usd), currency, locale) })}
                 </span>
               )}
@@ -289,7 +289,7 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
             <input
               type="number" inputMode="numeric" min={1} max={30} value={people}
               onChange={(e) => setPeople(Math.min(30, Math.max(1, Number(e.target.value) || 1)))}
-              className="h-12 w-20 rounded-xl border border-cream/20 bg-night-2 px-3 text-center text-base outline-none focus:border-gold"
+              className="h-12 w-20 rounded-xl border border-espresso/20 bg-card px-3 text-center text-base outline-none focus:border-rosewood"
             />
           </label>
         )}
@@ -297,10 +297,10 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
 
       {pkg && (
         <Section n={2} title={t("steps.datetime")}>
-          <p className="text-sm text-cream/60">{t("timezoneNote")}</p>
+          <p className="text-sm text-espresso/60">{t("timezoneNote")}</p>
           <input type="date" min={todayBkk()} value={date} onChange={(e) => setDate(e.target.value)} aria-label={t("steps.datetime")} className={input} />
           {date && (loadingSlots ? (
-            <p className="flex items-center gap-2 text-sm text-cream/60"><Loader2 className="h-4 w-4 animate-spin" aria-hidden />{t("loadingSlots")}</p>
+            <p className="flex items-center gap-2 text-sm text-espresso/60"><Loader2 className="h-4 w-4 animate-spin" aria-hidden />{t("loadingSlots")}</p>
           ) : slotsError ? (
             <p role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-300">{t("errors.loadSlots")}</p>
           ) : slots.some((s) => s.available) ? (
@@ -312,8 +312,8 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
                     type="button" key={s.start.toISOString()} disabled={!s.available} onClick={() => setSlot(s)}
                     aria-pressed={chosen}
                     className={`min-h-12 rounded-xl border px-3 text-sm tabular-nums transition ${
-                      chosen ? "border-gold bg-gold text-night" : "border-cream/15 hover:border-cream/45"
-                    } disabled:cursor-not-allowed disabled:border-cream/10 disabled:bg-cream/[0.03] disabled:line-through disabled:opacity-40`}
+                      chosen ? "border-rosewood bg-rosewood text-white" : "border-espresso/15 hover:border-espresso/45"
+                    } disabled:cursor-not-allowed disabled:border-espresso/10 disabled:bg-espresso/[0.03] disabled:line-through disabled:opacity-40`}
                   >
                     {formatTimeBkk(s.start)}–{formatTimeBkk(s.end)}
                   </button>
@@ -321,9 +321,9 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
               })}
             </div>
           ) : (
-            <p className="rounded-xl bg-cream/[0.05] px-4 py-3 text-sm text-cream/70">{t("noSlots")}</p>
+            <p className="rounded-xl bg-espresso/[0.05] px-4 py-3 text-sm text-espresso/70">{t("noSlots")}</p>
           ))}
-          {slot && <p className="text-sm text-cream/60">{formatTimeBkk(slot.start)}–{formatTimeBkk(slot.end)} (GMT+7)</p>}
+          {slot && <p className="text-sm text-espresso/60">{formatTimeBkk(slot.start)}–{formatTimeBkk(slot.end)} (GMT+7)</p>}
         </Section>
       )}
 
@@ -365,15 +365,15 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
           <div className="grid gap-2.5 sm:grid-cols-3" role="group" aria-label={t("steps.payment")}>
             {METHODS.map((m) => (
               <button type="button" key={m} onClick={() => setMethod(m)} aria-pressed={method === m}
-                className={`min-h-12 rounded-xl border px-3 text-sm transition ${method === m ? "border-gold bg-gold text-night" : "border-cream/15 hover:border-cream/45"}`}>
+                className={`min-h-12 rounded-xl border px-3 text-sm transition ${method === m ? "border-rosewood bg-rosewood text-white" : "border-espresso/15 hover:border-espresso/45"}`}>
                 {t(`methods.${m}`)}
               </button>
             ))}
           </div>
 
-          <div className="rounded-2xl border border-gold/30 bg-night-3 p-5 text-cream md:p-6">
-            <p className="flex items-baseline justify-between gap-4 text-sm text-cream/70"><span>{t("total")}</span><span className="tabular-nums">{formatMoney(amounts.total, currency, locale)}</span></p>
-            <p className="mt-3 flex items-baseline justify-between gap-4 border-t border-cream/15 pt-3">
+          <div className="rounded-2xl border border-rosewood/30 bg-blush p-5 text-espresso md:p-6">
+            <p className="flex items-baseline justify-between gap-4 text-sm text-espresso/70"><span>{t("total")}</span><span className="tabular-nums">{formatMoney(amounts.total, currency, locale)}</span></p>
+            <p className="mt-3 flex items-baseline justify-between gap-4 border-t border-espresso/15 pt-3">
               <span>{t("depositDue")}</span>
               <span className="font-display text-[1.9rem] tabular-nums">{formatMoney(amounts.deposit, currency, locale)}</span>
             </p>
@@ -381,21 +381,21 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
 
           {method === "promptpay" ? (
             <div className="text-center text-sm">
-              <p className="mb-4 text-cream/70">{t("promptpayHint")}</p>
+              <p className="mb-4 text-espresso/70">{t("promptpayHint")}</p>
               <PromptPayQr missingLabel={t("qrMissing")} />
               <p className="mt-3 font-medium">{process.env.NEXT_PUBLIC_PROMPTPAY_ACCOUNT_NAME}</p>
             </div>
           ) : (
-            <div className="rounded-xl border border-cream/15 p-4 text-sm">
-              <p className="mb-2 text-cream/70">{t("intlHint")}</p>
+            <div className="rounded-xl border border-espresso/15 p-4 text-sm">
+              <p className="mb-2 text-espresso/70">{t("intlHint")}</p>
               <p className="whitespace-pre-line font-medium">
                 {intlInfo || t("paymentInfoMissing")}
               </p>
             </div>
           )}
 
-          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-cream/25 px-4 py-7 text-center transition hover:border-gold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-soft">
-            <Upload className="h-6 w-6 text-gold-soft" aria-hidden />
+          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-espresso/25 px-4 py-7 text-center transition hover:border-rosewood has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-rosewood">
+            <Upload className="h-6 w-6 text-rosewood" aria-hidden />
             <span className="break-all text-sm font-medium">{file ? file.name : t("slip")}</span>
             <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="sr-only" />
           </label>
@@ -404,7 +404,7 @@ export default function BookingForm({ packages, initialPackageId, faq }: { packa
 
           {/* ปุ่มยืนยันลอยติดขอบล่างบนมือถือ กดได้เสมอไม่ต้องเลื่อนหา */}
           <div className="sticky bottom-3 z-20 pt-2">
-            <button type="submit" disabled={submitting} className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-gold text-base font-medium text-night shadow-[0_12px_28px_-8px_rgba(201,163,91,0.45)] transition hover:bg-gold-soft disabled:opacity-50">
+            <button type="submit" disabled={submitting} className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-rosewood text-base font-medium text-white shadow-[0_12px_28px_-8px_rgba(142,74,82,0.35)] transition hover:bg-rosewood-deep disabled:opacity-50">
               {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
               {submitting ? t("submitting") : t("submit")}
             </button>

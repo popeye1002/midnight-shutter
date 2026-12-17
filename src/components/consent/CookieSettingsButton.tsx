@@ -8,7 +8,7 @@ export default function CookieSettingsButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
-      className="hover:text-gold-soft"
+      className="hover:text-rosewood"
     >
       {label}
     </button>

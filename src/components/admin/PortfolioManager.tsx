@@ -186,16 +186,16 @@ export default function PortfolioManager({ items, categories: allCategories }: {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={onUpload} className="space-y-3 rounded-2xl border border-cream/10 bg-night-2 p-5">
+      <form onSubmit={onUpload} className="space-y-3 rounded-2xl border border-espresso/10 bg-card p-5">
         <h2 className="font-medium">อัปโหลดรูปใหม่</h2>
         <input
           id="portfolio-files" type="file" accept="image/*" multiple
           onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
-          className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-gold file:px-4 file:py-2 file:text-night"
+          className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-rosewood file:px-4 file:py-2 file:text-white"
         />
         <p className="text-xs opacity-50">ระบบจะบีบอัดและแปลงเป็น .webp (ด้านยาวสุด 1600px) ก่อนอัปโหลดอัตโนมัติ</p>
         {categories.length === 0 ? (
-          <p role="alert" className="rounded-lg bg-amber-400/10 px-3 py-2 text-sm text-amber-200">
+          <p role="alert" className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-800">
             ยังไม่มีหมวดหมู่ในฐานข้อมูล — ให้รัน migration 0003 และ 0006 ใน Supabase ก่อน
           </p>
         ) : (
@@ -218,7 +218,7 @@ export default function PortfolioManager({ items, categories: allCategories }: {
           <input
             type="number" min={1} inputMode="numeric" placeholder="ไม่ปัก" value={pinStart}
             onChange={(e) => setPinStart(e.target.value)}
-            className="w-24 rounded-lg border border-cream/15 bg-night-3 px-2 py-1.5"
+            className="w-24 rounded-lg border border-espresso/15 bg-blush px-2 py-1.5"
           />
           <span className="text-xs opacity-50">เว้นว่าง = เรียงต่อท้ายตามปกติ / ใส่ 1 = ขึ้นเป็นรูปแรก (อัปโหลดหลายรูปจะเรียงต่อกัน)</span>
         </label>
@@ -226,16 +226,16 @@ export default function PortfolioManager({ items, categories: allCategories }: {
           <input type="checkbox" checked={hero} onChange={(e) => setHero(e.target.checked)} />
           ตั้งเป็นรูป Hero (แสดงเป็นพื้นหลังหน้าแรก)
         </label>
-        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-        <button disabled={busy} className="flex items-center gap-2 rounded-full bg-gold px-5 py-2 text-sm text-night disabled:opacity-50">
+        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-700">{error}</p>}
+        <button disabled={busy} className="flex items-center gap-2 rounded-full bg-rosewood px-5 py-2 text-sm text-white disabled:opacity-50">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
           {busy ? progress : "อัปโหลด"}
         </button>
       </form>
 
-      <p className="rounded-lg bg-night-2 px-4 py-3 text-sm ring-1 ring-cream/10">
+      <p className="rounded-lg bg-card px-4 py-3 text-sm ring-1 ring-espresso/10">
         รูป Hero ที่แสดงบนหน้าแรกตอนนี้: <strong>{heroCount}</strong> รูป
-        {heroCount === 0 && <span className="text-amber-200"> — ยังไม่มี หน้าแรกจะเป็นพื้นหลังสีเข้ม กด “ตั้งเป็น Hero” ที่รูปด้านล่างเพื่อเลือก</span>}
+        {heroCount === 0 && <span className="text-amber-800"> — ยังไม่มี หน้าแรกจะเป็นพื้นหลังสีเข้ม กด “ตั้งเป็น Hero” ที่รูปด้านล่างเพื่อเลือก</span>}
         {heroCount > 1 && <span className="opacity-60"> (หลายรูปจะสลับกันอัตโนมัติตามลำดับ)</span>}
       </p>
 
@@ -243,36 +243,36 @@ export default function PortfolioManager({ items, categories: allCategories }: {
         <p className="text-sm opacity-60">ยังไม่มีผลงาน</p>
       ) : (
         <>
-        <p className="text-sm text-cream/60">
-          ลำดับด้านล่าง = ลำดับบนหน้าเว็บ · ปักหมุด <strong className="text-gold-soft">{pinnedIds.length}</strong> รูปขึ้นก่อน
+        <p className="text-sm text-espresso/60">
+          ลำดับด้านล่าง = ลำดับบนหน้าเว็บ · ปักหมุด <strong className="text-rosewood">{pinnedIds.length}</strong> รูปขึ้นก่อน
           ที่เหลือเรียงต่อท้าย · หน้าเว็บแสดง {FRONT_COUNT} รูปแรกก่อนกด “See more”
         </p>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {items.map((item, idx) => (
             <div
               key={`${item.id}-${item.pin_order ?? "x"}-${item.display_order}`}
-              className={`overflow-hidden rounded-xl border bg-night-2 ${item.pin_order != null ? "border-gold/40" : "border-cream/10"}`}
+              className={`overflow-hidden rounded-xl border bg-card ${item.pin_order != null ? "border-rosewood/40" : "border-espresso/10"}`}
             >
-              <div className="relative aspect-[3/4] bg-cream/10">
+              <div className="relative aspect-[3/4] bg-espresso/10">
                 <Image src={item.image_url} alt={item.title_th ?? item.category} fill sizes="25vw" className="object-cover" />
                 <span className="absolute bottom-2 left-2 flex gap-1">
                   {item.pin_order != null && (
-                    <span className="flex items-center gap-1 rounded-full bg-gold px-2 py-0.5 text-[10px] font-semibold text-night shadow">
+                    <span className="flex items-center gap-1 rounded-full bg-rosewood px-2 py-0.5 text-[10px] font-semibold text-white shadow">
                       <Pin className="h-3 w-3" aria-hidden /> {item.pin_order}
                     </span>
                   )}
                   {idx < FRONT_COUNT && (
-                    <span className="rounded-full bg-night/80 px-2 py-0.5 text-[10px] text-cream ring-1 ring-cream/20">แสดงก่อน See more</span>
+                    <span className="rounded-full bg-paper/80 px-2 py-0.5 text-[10px] text-espresso ring-1 ring-espresso/20">แสดงก่อน See more</span>
                   )}
                 </span>
                 {item.is_hero && (
-                  <span className="absolute left-2 top-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-semibold text-night shadow">HERO</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-semibold text-white shadow">HERO</span>
                 )}
               </div>
               <div className="space-y-2 p-3 text-xs">
                 <select
                   aria-label="หมวดหมู่"
-                  className="w-full rounded border border-cream/15 bg-night-3 px-1 py-1"
+                  className="w-full rounded border border-espresso/15 bg-blush px-1 py-1"
                   value={item.category_id ?? ""}
                   onChange={(e) => changeCategory(item, e.target.value)}
                 >
@@ -294,17 +294,17 @@ export default function PortfolioManager({ items, categories: allCategories }: {
                         pinAt(item.id, n);
                       }}
                       onKeyDown={(e) => e.key === "Enter" && (e.currentTarget as HTMLInputElement).blur()}
-                      className="w-12 rounded border border-cream/15 bg-night-3 px-1 py-1"
+                      className="w-12 rounded border border-espresso/15 bg-blush px-1 py-1"
                     />
                   </label>
                   {item.pin_order != null ? (
                     <>
-                      <button type="button" disabled={busy} onClick={() => move(item.id, -1)} aria-label="เลื่อนขึ้น" className="rounded p-1.5 hover:bg-cream/10 disabled:opacity-40"><ArrowUp className="h-3.5 w-3.5" /></button>
-                      <button type="button" disabled={busy} onClick={() => move(item.id, 1)} aria-label="เลื่อนลง" className="rounded p-1.5 hover:bg-cream/10 disabled:opacity-40"><ArrowDown className="h-3.5 w-3.5" /></button>
-                      <button type="button" disabled={busy} onClick={() => pinAt(item.id, null)} aria-label="ถอดหมุด" title="ถอดหมุด" className="ml-auto rounded p-1.5 text-cream/70 hover:bg-cream/10 disabled:opacity-40"><PinOff className="h-3.5 w-3.5" /></button>
+                      <button type="button" disabled={busy} onClick={() => move(item.id, -1)} aria-label="เลื่อนขึ้น" className="rounded p-1.5 hover:bg-espresso/10 disabled:opacity-40"><ArrowUp className="h-3.5 w-3.5" /></button>
+                      <button type="button" disabled={busy} onClick={() => move(item.id, 1)} aria-label="เลื่อนลง" className="rounded p-1.5 hover:bg-espresso/10 disabled:opacity-40"><ArrowDown className="h-3.5 w-3.5" /></button>
+                      <button type="button" disabled={busy} onClick={() => pinAt(item.id, null)} aria-label="ถอดหมุด" title="ถอดหมุด" className="ml-auto rounded p-1.5 text-espresso/70 hover:bg-espresso/10 disabled:opacity-40"><PinOff className="h-3.5 w-3.5" /></button>
                     </>
                   ) : (
-                    <button type="button" disabled={busy} onClick={() => pinAt(item.id, pinnedIds.length + 1)} className="ml-auto flex items-center gap-1 rounded-full border border-gold/40 px-2 py-1 text-gold-soft hover:bg-gold/10 disabled:opacity-40">
+                    <button type="button" disabled={busy} onClick={() => pinAt(item.id, pinnedIds.length + 1)} className="ml-auto flex items-center gap-1 rounded-full border border-rosewood/40 px-2 py-1 text-rosewood hover:bg-rosewood/10 disabled:opacity-40">
                       <Pin className="h-3 w-3" aria-hidden /> ปักหมุด
                     </button>
                   )}
@@ -316,7 +316,7 @@ export default function PortfolioManager({ items, categories: allCategories }: {
                       <input
                         type="number" defaultValue={item.display_order}
                         onBlur={(e) => changeOrder(item, parseInt(e.target.value, 10))}
-                        className="w-12 rounded border border-cream/15 bg-night-3 px-1 py-0.5"
+                        className="w-12 rounded border border-espresso/15 bg-blush px-1 py-0.5"
                       />
                     </label>
                   ) : <span />}
@@ -325,11 +325,11 @@ export default function PortfolioManager({ items, categories: allCategories }: {
                       type="button"
                       onClick={() => toggleHero(item)}
                       aria-pressed={item.is_hero}
-                      className={`rounded-full border px-2.5 py-1 ${item.is_hero ? "border-amber-400 bg-amber-400/15 text-amber-200" : "border-cream/20 hover:bg-cream/10"}`}
+                      className={`rounded-full border px-2.5 py-1 ${item.is_hero ? "border-amber-400 bg-amber-500/10 text-amber-800" : "border-espresso/20 hover:bg-espresso/10"}`}
                     >
                       {item.is_hero ? "ปลด Hero" : "ตั้งเป็น Hero"}
                     </button>
-                    <button onClick={() => remove(item)} aria-label="ลบ" className="rounded p-1.5 text-red-300 hover:bg-red-500/10">
+                    <button onClick={() => remove(item)} aria-label="ลบ" className="rounded p-1.5 text-red-700 hover:bg-red-500/10">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
